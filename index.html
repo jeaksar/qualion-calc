@@ -36,6 +36,8 @@ input,select{width:100%;padding:12px 13px;border:1px solid #ccd7e5;border-radius
 .kpi-grid>.kpi-info-popover{grid-column:1/-1;margin:0}
 @media(max-width:900px){.kpi{grid-template-rows:minmax(2.6em,auto) auto}.kpi>span{min-height:2.6em}}
 @media(max-width:500px){.kpi{grid-template-rows:auto auto}.kpi>span{min-height:0}}
+.salary-fields .field>label{min-height:3.9em;align-items:flex-start}
+@media(max-width:500px){.salary-fields .field>label{min-height:0}}
 .update-panel{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(16,36,62,.05)}.update-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.update-status{color:var(--muted);font-size:12.5px}.update-status.success{color:var(--green)}.update-status.error{color:var(--red)}.source-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.source-list a{color:#174278;text-decoration:none;border:1px solid #cfdaea;border-radius:999px;padding:7px 10px;font-size:12px;transition:.18s}.source-list a:hover{background:#edf4fb;transform:translateY(-1px)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{min-height:125px}}
 @media(max-width:700px){.risk-layout{grid-template-columns:1fr}}
@@ -195,10 +197,10 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         </div>
         <small>Justeras efter konsultens semester och arbetstid.</small>
         <div class="info-content" id="eAnnualHoursInfo" hidden>
-          <p style="margin:0 0 10px">Kalkylen drar först av 8 timmar per semesterdag från heltidsmåttet och multiplicerar sedan med konsultens arbetstidsprocent. Exempel: 2 000 timmar − (25 dagar × 8 timmar) = 1 800 timmar; vid 80 % blir det 1 440 timmar som bolaget kan fakturera kunden.</p>
+          <p style="margin:0 0 10px">Kalkylen drar först av 8 timmar per semesterdag från heltidsmåttet och multiplicerar sedan med konsultens arbetstidsprocent. Exempel: 2 000 timmar − (25 dagar × 8 timmar) = 1 800 timmar; vid 80 % blir det 1 440 timmar som bolaget kan fakturera kunden. 2 000 timmar är en schablon före semester, inte en kalenderberäkning. Justera måttet för årets arbetsschema, helgdagar, förväntad sjukfrånvaro och annan ej fakturerbar tid.</p>
           <label for="eAnnualHours">Heltidsmått för konsulten före semester vid 100 % (timmar/år)</label>
           <div class="input-with-suffix wide-suffix"><input id="eAnnualHours" type="number" min="0" max="3660" step="10" value="2000"><span class="input-suffix" aria-hidden="true">timmar/år</span></div>
-          <small>Ändra bara om konsultens heltidsmått före semester skiljer sig från 2 000 timmar.</small>
+          <small>Sjuklön eller kostnad för vikarie beräknas inte separat.</small>
         </div>
       </div>
     </div>
@@ -214,12 +216,13 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
     <section class="panel">
       <h2>Anställ konsult</h2>
       <h3 style="margin-top:20px">Bolagets kostnader för den anställda</h3>
-      <div class="two">
+      <div class="three salary-fields">
         <div class="field"><label for="eSalary">Bruttolön till den anställda per månad (kr)</label><div class="input-with-suffix"><input id="eSalary" type="number" min="0" step="1000" value="60000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
         <div class="field"><label for="eTax">Preliminärt skatteavdrag från den anställdas lön (%)</label><div class="input-with-suffix"><input id="eTax" type="number" min="0" max="100" step="0.5" value="30"><span class="input-suffix" aria-hidden="true">%</span></div><small>Skatt som dras från den anställdas lön; inte en extra kostnad för bolaget.</small></div>
+        <div class="field"><label for="eVacationSupplementRate">Semestertillägg per semesterdag (% av månadslön)</label><div class="input-with-suffix"><input id="eVacationSupplementRate" type="number" min="0" max="5" step="0.01" value="0.43"><span class="input-suffix" aria-hidden="true">%</span></div><small>0,43 % enligt lag för månadsavlönade; dagarna antas betalda. Ändra vid kollektivavtal.</small></div>
       </div>
       <div class="two pension-fields">
-        <div class="field"><label for="ePensionPercent">Tjänstepension för den anställda (% av bruttolön)</label><div class="input-with-suffix"><input id="ePensionPercent" type="number" min="0" max="100" step="0.1" value="5"><span class="input-suffix" aria-hidden="true">%</span></div><div class="input-conversion"><span>Bolaget betalar cirka</span><strong id="ePensionMonthly">3 000 kr/mån</strong></div><small id="ePensionNote">Slå på eller av tjänstepension i resultattabellen.</small></div>
+        <div class="field"><label for="ePensionPercent">Tjänstepension för den anställda (% av bruttolön)</label><div class="input-with-suffix"><input id="ePensionPercent" type="number" min="0" max="100" step="0.1" value="5"><span class="input-suffix" aria-hidden="true">%</span></div><div class="input-conversion"><span>Bolaget betalar cirka</span><strong id="ePensionMonthly">3 000 kr/mån</strong></div><small>Ange en genomsnittlig effektiv procentsats. Avtalströsklar och pension på semestertillägg beräknas inte separat.</small><small id="ePensionNote">Slå på eller av tjänstepension i resultattabellen.</small></div>
         <div class="field"><label for="eInsurance">Försäkring för den anställda/mån (kr)</label><div class="input-with-suffix"><input id="eInsurance" type="number" min="0" step="100" value="900"><span class="input-suffix" aria-hidden="true">kr/mån</span></div><small>Exempelvis tjänste- och olycksfallsförsäkring som bolaget betalar.</small></div>
       </div>
       <div class="three equipment-costs">
@@ -435,7 +438,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         <ul class="risk-list">
           <li><strong>Den anställda saknar uppdrag:</strong> bolagets lön, arbetsgivaravgifter, pension och övriga personalkostnader kvarstår. <span class="risk-tag">Hög ekonomisk</span></li>
           <li><strong>Sjukfrånvaro:</strong> arbetsgivaren betalar normalt sjuklön under sjuklöneperiodens första 14 kalenderdagar; sjukfrånvaro kan samtidigt minska debiteringen. <span class="risk-tag medium">Medel–hög</span></li>
-          <li><strong>Den anställdas semester:</strong> semesterdagarna minskar fakturerbara timmar. Semesterlön, semestertillägg och kollektivavtal beräknas inte och kan öka bolagets kostnad. <span class="risk-tag medium">Delvis inräknad</span></li>
+          <li><strong>Den anställdas semester:</strong> semesterdagarna minskar fakturerbara timmar och valt semestertillägg räknas som lönekostnad. Rörliga lönedelar och andra kollektivavtalsregler ingår inte. <span class="risk-tag medium">Delvis inräknad</span></li>
           <li><strong>Kund avslutar uppdraget:</strong> kundavtalets slut avslutar inte automatiskt anställningen. Lön och uppsägningstid kan fortsätta gälla. <span class="risk-tag">Hög ekonomisk/juridisk</span></li>
           <li><strong>Medarbetaren slutar:</strong> risk för rekryteringskostnad, kunskapsöverföring och intäktsbortfall under ersättning. Inte beloppsatt här. <span class="risk-tag medium">Medel operativ</span></li>
         </ul>
@@ -506,6 +509,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
 <script>
 'use strict';
 const money=n=>new Intl.NumberFormat('sv-SE',{style:'currency',currency:'SEK',maximumFractionDigits:0}).format(n||0);
+const hourlyMoney=n=>new Intl.NumberFormat('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' kr';
 const num=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(n||0);
 const rate=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:2}).format(n)+'%';
 const priceBaseSourceUrls={
@@ -522,7 +526,7 @@ function updatePriceBaseSourceLink(year){
 updatePriceBaseSourceLink(Number(document.getElementById('pbbYear').textContent));
 const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
 const pct=id=>Math.min(100,val(id))/100;
-const ids=[...['eRate','eAnnualHours','eVacationDays','eWorkPercent','eSalary','eTax','ePensionPercent','eInsurance','eComputer','ePhone','eOther','eEmployer','ePensionTax','eCorporate'],...['sSubRate','sSubVat','sAdmin','sInsurance','sCreditLoss','sCorporate','targetPercent']];
+const ids=[...['eRate','eAnnualHours','eVacationDays','eWorkPercent','eSalary','eTax','eVacationSupplementRate','ePensionPercent','eInsurance','eComputer','ePhone','eOther','eEmployer','ePensionTax','eCorporate'],...['sSubRate','sSubVat','sAdmin','sInsurance','sCreditLoss','sCorporate','targetPercent']];
 const defaults=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value]));
 const defaultPensionEnabled=true;
 const defaultTargetBasis=document.getElementById('targetBasis').value;
@@ -532,16 +536,21 @@ function calculatedHours(){return Math.max(0,val('eAnnualHours')-val('eVacationD
 function employee(){
   const billable=calculatedHours();
   const revenue=val('eRate')*billable;
-  const salary=val('eSalary')*12, employer=salary*pct('eEmployer');
+  const salary=val('eSalary')*12;
+  const vacationSupplement=val('eSalary')*val('eVacationDays')*pct('eVacationSupplementRate');
+  const employer=(salary+vacationSupplement)*pct('eEmployer');
   const pensionMonthly=pensionEnabled?val('eSalary')*pct('ePensionPercent'):0;
   const pension=pensionMonthly*12, pensionTax=pension*pct('ePensionTax');
   const benefit=(val('eInsurance')+val('eComputer')+val('ePhone')+val('eOther'))*12;
-  const cost=salary+employer+pension+pensionTax+benefit;
+  const cost=salary+vacationSupplement+employer+pension+pensionTax+benefit;
   const profit=revenue-cost, tax=Math.max(0,profit)*pct('eCorporate'), afterTax=profit-tax;
-  const fixed=pension+pensionTax+benefit, maxMonthly=Math.max(0,(revenue-fixed)/(12*(1+pct('eEmployer'))));
+  const vacationSupplementFactor=val('eVacationDays')*pct('eVacationSupplementRate');
+  const salaryCostFactor=(12+vacationSupplementFactor)*(1+pct('eEmployer'))
+    +12*(pensionEnabled?pct('ePensionPercent'):0)*(1+pct('ePensionTax'));
+  const maxMonthly=Math.max(0,(revenue-benefit)/salaryCostFactor);
   const breakEven=billable>0?cost/billable:Infinity;
   const margin=revenue>0?(profit/revenue)*100:0, profitShare=revenue>0?(afterTax/revenue)*100:0;
-  return {billable,revenue,cost,profit,tax,afterTax,maxMonthly,breakEven,margin,profitShare,salary,employer,pensionMonthly,pension,pensionTax,benefit};
+  return {billable,revenue,cost,profit,tax,afterTax,maxMonthly,breakEven,margin,profitShare,salary,vacationSupplement,employer,pensionMonthly,pension,pensionTax,benefit};
 }
 function subconsult(){
   const billable=calculatedHours();
@@ -549,11 +558,13 @@ function subconsult(){
   const subCost=val('sSubRate')*billable;
   const inputVat=subCost*pct('sSubVat');
   const companyOther=(val('sAdmin')+val('sInsurance'))*12;
-  const creditLoss=revenue*pct('sCreditLoss');
+  const creditLossRate=pct('sCreditLoss');
+  const creditLoss=revenue*creditLossRate;
   const cost=subCost+companyOther+creditLoss;
   const profit=revenue-cost, tax=Math.max(0,profit)*pct('sCorporate'), afterTax=profit-tax;
   const markup=val('sSubRate')>0?(val('eRate')/val('sSubRate')-1)*100:0;
-  const breakEven=billable>0?cost/billable:Infinity;
+  const breakEven=billable>0&&creditLossRate<1
+    ?(subCost+companyOther)/(billable*(1-creditLossRate)):Infinity;
   const margin=revenue>0?(profit/revenue)*100:0;
   const profitShare=revenue>0?(afterTax/revenue)*100:0;
   return {billable,revenue,subCost,inputVat,companyOther,creditLoss,cost,profit,tax,afterTax,markup,margin,breakEven,profitShare};
@@ -577,7 +588,9 @@ function targetRequirements(e,s){
   const subcontractTargetRate=subcontractDenominator>0
     ?(s.subCost+s.companyOther)/subcontractDenominator:null;
   const employeeSalaryBudget=e.revenue*(1-(employeeMargin===null?1:employeeMargin))-e.benefit;
-  const employeeSalaryFactor=12*(1+pct('eEmployer')+(pensionEnabled?pct('ePensionPercent')*(1+pct('ePensionTax')):0));
+  const vacationSupplementFactor=val('eVacationDays')*pct('eVacationSupplementRate');
+  const employeeSalaryFactor=(12+vacationSupplementFactor)*(1+pct('eEmployer'))
+    +12*(pensionEnabled?pct('ePensionPercent'):0)*(1+pct('ePensionTax'));
   const employeeMaxSalary=employeeMargin!==null&&e.billable>0&&e.revenue>0&&employeeSalaryBudget>=0
     ?employeeSalaryBudget/employeeSalaryFactor:null;
   const subcontractRateBudget=s.revenue*(1-pct('sCreditLoss')-(subcontractMargin===null?1:subcontractMargin))-s.companyOther;
@@ -608,12 +621,12 @@ function renderEmployee(){
   document.getElementById('eCost').textContent=money(d.cost);
   document.getElementById('eAfterTax').textContent=money(d.afterTax);
   document.getElementById('eProfitCard').className='stat '+(d.afterTax>=0?'positive':'negative');
-  document.getElementById('eBreakdown').innerHTML=row('Bruttolön till anställd',d.salary)+row('Arbetsgivaravgift på den anställdas lön',d.employer)+pensionRow(d.pension)+row('Särskild löneskatt på pension',d.pensionTax)+row('Försäkring, utrustning och övrigt för anställd',d.benefit)+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
-  document.getElementById('eBreakEven').textContent=Number.isFinite(d.breakEven)?money(d.breakEven)+' /h':'–';
+  document.getElementById('eBreakdown').innerHTML=row('Bruttolön till anställd',d.salary)+row('Semestertillägg',d.vacationSupplement)+row('Arbetsgivaravgift på lön och semestertillägg',d.employer)+pensionRow(d.pension)+row('Särskild löneskatt på pension',d.pensionTax)+row('Försäkring, utrustning och övrigt för anställd',d.benefit)+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
+  document.getElementById('eBreakEven').textContent=Number.isFinite(d.breakEven)?hourlyMoney(d.breakEven)+' /h':'–';
   document.getElementById('eMargin').textContent=num(d.margin)+'%';
   document.getElementById('eProfitShare').textContent=num(d.profitShare)+'%';
   document.getElementById('eMaxSalary').textContent=money(d.maxMonthly)+' /mån';
-  const items=[['Lön till anställd',d.salary],['Arbetsgivaravgift',d.employer],['Pension och pensionsskatt',d.pension+d.pensionTax],['Förmåner och övrigt för anställd',d.benefit],['Bolagsskatt',d.tax],['Vinst kvar i bolaget',Math.max(0,d.afterTax)]];
+  const items=[['Lön till anställd',d.salary],['Semestertillägg',d.vacationSupplement],['Arbetsgivaravgift',d.employer],['Pension och pensionsskatt',d.pension+d.pensionTax],['Förmåner och övrigt för anställd',d.benefit],['Bolagsskatt',d.tax],['Vinst kvar i bolaget',Math.max(0,d.afterTax)]];
   draw('eDistribution','eLegend',d.revenue,items);
 }
 function renderSub(){
@@ -628,7 +641,7 @@ function renderSub(){
   document.getElementById('sBreakdown').innerHTML=row('Arvode till underkonsult exkl. moms',d.subCost)+row('Bolagets administration och försäkring',d.companyOther)+row('Beräknad kreditförlust för bolaget',d.creditLoss)+`<div class="line"><span>Moms på underkonsultens faktura (normalt avdragsgill; ej kostnad)</span><strong>${money(d.inputVat)}</strong></div>`+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
   document.getElementById('sMarkup').textContent=num(d.markup)+'%';
   document.getElementById('sMargin').textContent=num(d.margin)+'%';
-  document.getElementById('sBreakEven').textContent=Number.isFinite(d.breakEven)?money(d.breakEven)+' /h':'–';
+  document.getElementById('sBreakEven').textContent=Number.isFinite(d.breakEven)?hourlyMoney(d.breakEven)+' /h':'–';
   document.getElementById('sTargetRate').textContent=targets.subcontractTargetRate===null?'–':money(targets.subcontractTargetRate)+' /h';
   document.getElementById('sProfitShare').textContent=num(d.profitShare)+'%';
   const items=[['Arvode till underkonsult',d.subCost],['Bolagets administration och försäkring',d.companyOther],['Kreditförlust för bolaget',d.creditLoss],['Bolagsskatt',d.tax],['Vinst kvar i bolaget',Math.max(0,d.afterTax)]];
@@ -663,13 +676,13 @@ function renderCompare(){
   const format=(name,value)=>{
     if(name.includes('timmar'))return num(value)+' h';
     if(name.includes('andel')||name.includes('marginal'))return num(value)+'%';
-    if(name.includes('timpris'))return money(value)+' /h';
+    if(name.includes('timpris'))return hourlyMoney(value)+' /h';
     return money(value);
   };
   const formatDifference=(name,value)=>{
     if(name.includes('timmar'))return (value>=0?'+':'')+num(value)+' h';
     if(name.includes('andel')||name.includes('marginal'))return (value>=0?'+':'')+num(value)+' %-enheter';
-    if(name.includes('timpris'))return (value>=0?'+':'')+money(value)+' /h';
+    if(name.includes('timpris'))return (value>=0?'+':'')+hourlyMoney(value)+' /h';
     return (value>=0?'+':'')+money(value);
   };
   document.getElementById('comparison').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${format(r[0],r[1])}</td><td>${format(r[0],r[2])}</td><td>${formatDifference(r[0],r[3])}</td></tr>`).join('');
