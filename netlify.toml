@@ -3,3 +3,28 @@
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "/"
+  to = "/consultant-calculator.html"
+  status = 302
+
+[[redirects]]
+  from = "/index.html"
+  to = "/consultant-calculator.html"
+  status = 301
+
+[[redirects]]
+  from = "/lon-kalkylator.html"
+  to = "/owner-calculator.html"
+  status = 301
+
+[[redirects]]
+  from = "/konsultkalkylator.html"
+  to = "/consultant-calculator.html"
+  status = 301
+
+[[redirects]]
+  from = "/lon-och-utdelning-kalkylator.html"
+  to = "/owner-calculator.html"
+  status = 301

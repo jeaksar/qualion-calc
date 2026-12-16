@@ -14,12 +14,14 @@ Fristående svenskspråkig kalkylator som kan användas av företag för att jä
 - Tjänstepension kan slås på eller av i anställningsresultatet och påverkar samtliga beräkningar
 - Utskrift och möjlighet att spara kalkylen som PDF
 - Manuell uppdatering av prisbasbelopp och skattesatser via en Netlify-funktion och länkar till officiella källor
+- Separat sida för aktiebolagsägare som planerar lön, pension, bolagsskatt och utdelning med förenklad 3:12-planering
+- Gemensam JavaScript-modul för beräkningsvärden, uppdateringsknapp och fakturerbara timmar på båda kalkylatorerna
 
 Alla belopp anges exklusive moms. Skatteberäkningarna är förenklade planeringsuppskattningar, inte skatte- eller redovisningsrådgivning. Läs informationen längst ned på sidan och kontrollera antagandena innan kalkylen används för beslut.
 
 ## Kom igång
 
-Öppna `index.html` i en webbläsare. Projektet är fristående och behöver ingen installation, byggprocess eller externa paket.
+Öppna `consultant-calculator.html` eller `owner-calculator.html` i en webbläsare. Projektet är fristående och behöver ingen installation, byggprocess eller externa paket.
 
 ## Publicering
 

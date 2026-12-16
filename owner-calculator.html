@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2C353C">
+  <meta name="description" content="Beräkna vad det kostar ditt aktiebolag att betala ägarlön och jämför lön med kvalificerad eller vanlig utdelning.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Lönekalkylator för aktiebolagsägare – lön och utdelning</title>
+  <style>
+:root{--ink:#2c353c;--muted:#59666c;--paper:#f4f6f6;--white:#fff;--blue:#007080;--blue-deep:#005a67;--cyan:#007080;--line:#dce3e4;--green:#16845b;--red:#b84d43;font-family:"Open Sans",Arial,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#e9eeee 0,#f7f8f8 320px,var(--paper) 100%)}
+.wrap{max-width:1240px;margin:auto;padding:30px 18px 56px}
+h1{font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-.055em;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+h2{font-size:21px;letter-spacing:-.025em;margin:0 0 16px}h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:#52647a}
+.lead{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:700px;margin:0}
+.topbar{min-height:150px;display:flex;align-items:flex-end;padding:36px 38px 28px;background:var(--ink);border-radius:22px 22px 8px 8px;color:#fff;position:relative;overflow:hidden;margin-bottom:14px}
+.topbar:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(127,214,222,.24);border-radius:50%;right:-70px;top:-155px}
+.topbar .lead{color:#e1e9ea}.topbar h1{max-width:690px;font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.045em}
+.site-nav{position:absolute;top:18px;right:18px;display:flex;gap:6px;z-index:2}
+.site-nav a{padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-size:12px;font-weight:750;text-decoration:none}
+.site-nav a:hover,.site-nav a.active{background:rgba(255,255,255,.12)}
+.layout{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(330px,1.08fr);gap:18px}
+.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 50px rgba(16,36,62,.07)}
+.field{min-width:0;margin-bottom:16px}.field label{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;font-weight:750;margin-bottom:8px;line-height:1.35}.field small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+input,select{width:100%;padding:12px 13px;border:1px solid #ccd7e5;border-radius:10px;font:inherit;color:var(--ink);background:#fbfdff}
+input,select{min-width:0}
+input:focus,select:focus{outline:none;border-color:#007080;background:#fff;box-shadow:0 0 0 4px rgba(0,112,128,.12)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.two>.field,.three>.field{min-width:0}
+.two>.field>label,.three>.field>label{min-height:44px}
+.divider{border-top:1px solid var(--line);margin:22px 0}
+.input-with-suffix{position:relative}.input-with-suffix input{padding-right:58px}.input-suffix{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none}.wide-suffix input{padding-right:82px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f7fc;border:1px solid #edf2f7;border-radius:12px;padding:17px}.stat span{font-size:12px;color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:clamp(19px,2.5vw,27px);letter-spacing:-.055em}
+.positive{background:#edf8f3!important;border-color:#d5ebdf!important}.negative{background:#fff1ef!important;border-color:#f2dad6!important}
+.rows{margin-top:18px}.line{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #edf0f4;padding:11px 1px;font-size:13.5px}.line strong{white-space:nowrap}.line.total{font-weight:800;font-size:16px;border-top:2px solid #ccd7e5;margin-top:8px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.option{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fafb}.option h3{margin-bottom:8px}.option strong{display:block;font-size:21px}.option small{display:block;color:var(--muted);margin-top:8px;line-height:1.45}
+.callout{margin:16px 0;padding:14px;border:1px solid #cad9eb;border-radius:12px;background:#f2f7fc;color:#243b58;font-size:13.5px;line-height:1.55}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.action{background:var(--blue);border:0;border-radius:10px;padding:12px 16px;color:#fff;font:inherit;font-weight:750;cursor:pointer}.action:hover{background:var(--blue-deep)}.action.secondary{background:#edf2f2;color:#005a67}
+.note{color:var(--muted);font-size:12.5px;line-height:1.55}.faq-list{display:grid;gap:8px}.faq-list details{border:1px solid #e1e7e8;border-radius:10px;background:#fbfcfc}.faq-list summary{padding:14px 16px;font-weight:750;cursor:pointer}.faq-list details p{margin:0;padding:13px 16px;color:var(--muted);line-height:1.55}
+.source-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}.source-list a{color:#005a67;font-size:12px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.rates-panel{margin:14px 0 18px;padding:4px 18px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.82)}
+.rates-heading{margin:0;padding:12px 0 9px;color:#52647a;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.rates-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rate-item{min-width:0;padding:9px 14px 10px;border-right:1px solid var(--line)}
+.rate-item:first-child{padding-left:0}.rate-item:last-child{padding-right:0;border-right:0}
+.rate-label{display:block;min-height:2.5em;color:var(--muted);font-size:12px;line-height:1.35}
+.rate-item strong{display:block;color:var(--ink);font-size:clamp(17px,2vw,21px);line-height:1.25}
+.rate-status{margin:7px 0 0;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.4}
+.rate-status.success{color:var(--green)}.rate-status.error{color:var(--red)}
+.assignment-fields .field label{min-height:32px}.info-toggle{width:20px;height:20px;padding:0;border:0;border-radius:999px;background:#edf2f2;color:#005a67;font-weight:800}
+.info-content{margin:8px 0 12px;padding:11px 12px;border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;background:#edf4fa;color:#526176;font-size:12.5px;line-height:1.5}
+.info-content[hidden]{display:none}
+input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weight:750}
+.info-toggle{display:inline-grid;place-items:center;position:relative;flex:none;border-radius:0;background:transparent;font-size:13px;line-height:1}
+.info-toggle::after{content:"";position:absolute;inset:-2px}
+.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}
+.wide-suffix input{padding-right:82px}
+.owner-info-popover{
+ grid-column:1/-1;
+ margin:0;
+}
+.owner-info-popover[hidden]{display:none}
+.field.info-open{border-radius:12px}
+.example-tag{display:inline-flex;align-items:center;margin-top:7px;padding:3px 7px;border-radius:999px;background:#edf2f2;color:#52647a;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.assumption-note{margin:-4px 0 16px;padding:12px 14px;border:1px solid #dbe4eb;border-radius:11px;background:#f5f8fa;color:#52647a;font-size:12.5px;line-height:1.5}
+.update-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.update-action{display:grid;justify-items:end;gap:6px}.rate-feedback{margin:0;color:var(--muted);font-size:12px}.rate-feedback.success{color:var(--green)}.rate-feedback.error{color:var(--red)}
+.signature{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.signature a{color:#007080;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+@media(max-width:1100px){.three{grid-template-columns:1fr}.two{grid-template-columns:1fr}.field label{align-items:center}}
+@media(max-width:700px){.comparison,.summary{grid-template-columns:1fr}.source-list{grid-template-columns:1fr}}
+@media(max-width:700px){.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rate-item:nth-child(2){border-right:0}.rate-item:nth-child(n+3){border-top:1px solid var(--line)}.rate-item:nth-child(3){padding-left:0}.rate-label{min-height:0;margin-bottom:4px}}
+@media(max-width:500px){.wrap{padding:12px 10px 32px}.topbar{min-height:140px;padding:58px 18px 22px;border-radius:16px}.topbar h1{font-size:34px}.site-nav{top:10px;right:10px}.site-nav a{font-size:11px;padding:7px 8px}.panel{padding:17px}.field label{line-height:1.4}input,select{min-height:46px;font-size:16px}.action{min-height:44px}}
+@media(min-width:501px){
+.three>.field,.equipment-costs>.field{display:flex;flex-direction:column}
+.three>.field>label,.equipment-costs>.field>label{height:3.9em;min-height:3.9em;align-items:flex-start}
+.three>.field>.input-with-suffix,.equipment-costs>.field>.input-with-suffix{margin-top:0}
+}
+@media(max-width:500px){
+.three>.field>label,.equipment-costs>.field>label{min-height:0}
+}
+@media print{.site-nav,.actions{display:none}.wrap{max-width:none;padding:10px}.topbar{min-height:90px;padding:20px}.panel{box-shadow:none;break-inside:avoid}}
+body{background:linear-gradient(180deg,#e9eeee 0,#f7f8f8 320px,var(--paper) 100%)}
+.topbar{min-height:150px;padding:36px 38px 28px;border-radius:22px 22px 8px 8px}
+.topbar:after{box-shadow:0 0 0 42px rgba(127,214,222,.025),0 0 0 84px rgba(127,214,222,.018)}
+.topbar h1:after{display:none}
+.panel{border:1px solid var(--line);border-radius:18px;padding:24px}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:750;margin-bottom:8px;line-height:1.4}
+.field small{display:block;font-size:12px}
+input,select{width:100%;padding:12px 13px;border:1px solid #ccd7e5;border-radius:10px;font:inherit;color:var(--ink);background:#fbfdff}
+input:focus,select:focus{border-color:#007080;box-shadow:0 0 0 4px rgba(0,112,128,.12)}
+.two{grid-template-columns:1fr 1fr;gap:12px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.assignment-fields .field label{min-height:32px}
+.input-with-suffix input{padding-right:58px}
+.input-suffix{font-size:12px}
+.summary{grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f3f7fc;border:1px solid #edf2f7;border-radius:12px;padding:17px}
+.stat:hover{transform:none}
+.actions{display:flex;gap:10px}
+.action{min-height:44px;border-radius:10px;padding:12px 16px;box-shadow:0 8px 20px rgba(0,112,128,.18)}
+.action:hover{box-shadow:0 12px 24px rgba(0,112,128,.22)}
+.action.secondary{background:#edf2f2;box-shadow:none;color:#005a67}
+.assumption-note{display:none}
+.info-toggle{width:20px;height:20px;border:0;border-radius:0;background:transparent;color:#005a67;font-size:13px;font-weight:800;line-height:1}
+.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+.source-list a{display:flex;align-items:center;min-height:30px;padding:3px 0;border:0;border-radius:0;background:transparent;color:#007080;font-size:12px;line-height:1.4;text-decoration:underline;text-decoration-color:#7fd6de;text-underline-offset:3px}
+.source-list a:hover{background:transparent;color:#2c353c;text-decoration-color:#007080;transform:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+@media(max-width:700px){.source-list{grid-template-columns:1fr}}
+@media(max-width:500px){.wrap{padding:12px 10px 32px}.topbar{min-height:140px;padding:26px 18px 22px;border-radius:16px}.topbar h1{font-size:clamp(32px,9vw,44px)}.panel{padding:17px}.two,.three,.summary{grid-template-columns:1fr}.field label{line-height:1.4}.assignment-fields .field label{min-height:0}input,select{min-height:46px;font-size:16px}.source-list a{min-height:42px}.action{min-height:44px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <nav class="site-nav" aria-label="Kalkylatorer">
+      <a href="consultant-calculator.html">Konsultkalkylator</a>
+      <a class="active" href="owner-calculator.html" aria-current="page">Lön och utdelning</a>
+    </nav>
+    <div>
+      <h1>Lön eller utdelning</h1>
+      <p class="lead">Planera vad du som aktiebolagsägare kan ta ut i lön och utdelning — och vad det kostar bolaget.</p>
+    </div>
+  </header>
+
+  <section class="rates-panel" aria-label="Aktuella skatte- och prisuppgifter">
+    <h2 class="rates-heading">Aktuella beräkningsvärden</h2>
+    <div class="rates-grid">
+      <div class="rate-item"><span class="rate-label">Prisbasbelopp <span id="pbbYear">2027</span></span><strong id="pbbValue">59 600 kr</strong></div>
+      <div class="rate-item"><span class="rate-label">Arbetsgivaravgift</span><strong id="employerRateChip">31,42%</strong></div>
+      <div class="rate-item"><span class="rate-label">Bolagsskatt</span><strong id="corporateRateChip">20,6%</strong></div>
+      <div class="rate-item"><span class="rate-label">Särskild pensionsskatt</span><strong id="pensionTaxRateChip">24,26%</strong></div>
+    </div>
+    <p class="rate-status" id="updateStatus" role="status">Standardvärden visas. Senast kontrollerad mot källorna: inte hämtad ännu.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="sharedJobTitle" style="margin-bottom:18px">
+    <h2 id="sharedJobTitle">Uppdrag och arbetstid</h2>
+    <p class="note" style="margin:-8px 0 16px">Dessa värden används i ägarlönskalkylen. Ändringar slår igenom direkt och återställs när sidan uppdateras.</p>
+    <div class="two assignment-fields">
+      <div class="field"><label for="eRate">Bolaget fakturerar kund (kr/tim)</label><div class="input-with-suffix"><input id="eRate" type="number" min="0" step="25" value="950"><span class="input-suffix">kr/tim</span></div></div>
+      <div class="field"><label for="eWorkPercent">Du arbetar i uppdraget (%)</label><div class="input-with-suffix"><input id="eWorkPercent" type="number" min="0" max="100" step="1" value="100"><span class="input-suffix">%</span></div><small>Ange hur stor del av heltid du arbetar i uppdraget.</small></div>
+    </div>
+    <div class="two assignment-fields">
+      <div class="field"><label for="eVacationDays">Semesterdagar per år</label><div class="input-with-suffix"><input id="eVacationDays" type="number" min="0" max="366" step="1" value="25"><span class="input-suffix">dagar</span></div><small>8 timmar dras av per semesterdag.</small></div>
+      <div class="field">
+        <label for="eCalculatedHours">Fakturerbara timmar/år <button type="button" class="info-toggle" data-info-target="eAnnualHoursInfo" aria-expanded="false" aria-controls="eAnnualHoursInfo" aria-label="Visa och ändra heltidsmåttet före semester">i</button></label>
+        <div class="input-with-suffix"><input id="eCalculatedHours" type="text" value="1 800" readonly aria-label="Fakturerbara timmar per år"><span class="input-suffix">timmar/år</span></div>
+        <small>Kostnadsberäkningen använder dina fakturerbara timmar och kundtimpris.</small>
+        <div class="info-content" id="eAnnualHoursInfo" hidden>
+          <p style="margin:0 0 10px">Beräkningen drar först av 8 timmar per semesterdag från heltidsmåttet och multiplicerar sedan med din arbetstidsprocent. Exempel: 2 000 timmar − (25 dagar × 8 timmar) = 1 800 timmar; vid 80 % blir det 1 440 timmar. 2 000 timmar är en schablon före semester, inte en kalenderberäkning.</p>
+          <label for="eAnnualHours">Heltidsmått före semester vid 100 % (timmar/år)</label>
+          <div class="input-with-suffix wide-suffix"><input id="eAnnualHours" type="number" min="0" max="3660" step="10" value="2000"><span class="input-suffix">timmar/år</span></div>
+          <small>Justera för helgdagar, sjukfrånvaro och annan ej debiterbar tid.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Dina siffror</h2>
+      <div class="assumption-note"><strong>Om siffrornas ursprung:</strong> Startvärdena är exempel för att visa uträkningen. Byt dem mot dina egna uppgifter från bokslut, budget, lönebesked och beräknat gränsbelopp.</div>
+      <div class="field">
+        <label for="companyCosts">Övriga bolagskostnader/år <button type="button" class="info-toggle" data-inline-info="true" data-info-target="companyCostsInfo" aria-expanded="false" aria-controls="companyCostsInfo" aria-label="Visa vad övriga bolagskostnader betyder">i</button></label>
+        <div class="input-with-suffix"><input id="companyCosts" type="number" min="0" step="10000" value="50000"><span class="input-suffix">kr/år</span></div>
+        <small>Exklusive din lön, pension, arbetsgivaravgift och andra personalkostnader. Ange till exempel hemsida, domän, AI-tjänster, LinkedIn Premium, redovisningskonsult, försäkringar, programvaror, marknadsföring, resor och bank- eller affärssystem.</small>
+        <div class="info-content" id="companyCostsInfo" hidden>Standardvärdet är 50 000 kr per år som en enkel planeringshöjning för en enmansverksamhet. Det är inte en uppslagen normalkostnad. Ersätt beloppet med dina faktiska eller planerade kostnader från budget eller tidigare årsredovisning. Ta inte med din bruttolön, semestertillägg, pensionskostnad, arbetsgivaravgift eller särskild pensionsskatt här eftersom kalkylatorn räknar dem separat.</div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="salary">Din bruttolön/mån</label><div class="input-with-suffix"><input id="salary" type="number" min="0" step="1000" value="50000"><span class="input-suffix">kr/mån</span></div></div>
+        <div class="field">
+          <label for="salaryTax">Preliminär skatt på lön <button type="button" class="info-toggle" data-info-target="salaryTaxInfo" aria-expanded="false" aria-controls="salaryTaxInfo" aria-label="Visa vad preliminär skatt på lön betyder">i</button></label>
+          <div class="input-with-suffix"><input id="salaryTax" type="number" min="0" max="100" step="0.1" value="32"><span class="input-suffix">%</span></div>
+          <small>Förenklad procentsats. Justeras för din kommunalskatt, kyrkoavgift, jobbavdrag och övrig skatt.</small>
+          <div class="info-content" id="salaryTaxInfo" hidden>32 % är ett startvärde, inte ett automatiskt hämtat skattebesked. Ändra det till den faktiska preliminära skattesatsen som gäller för dig. Värdet används för att beräkna din uppskattade nettolön från bruttolönen.</div>
+        </div>
+        <div class="field"><label for="vacation">Semestertillägg</label><div class="input-with-suffix"><input id="vacation" type="number" min="0" max="5" step="0.01" value="0.43"><span class="input-suffix">%</span></div><small>Procent av månadslön per semesterdag.</small></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="pensionPercent">Tjänstepension (% av bruttolön)</label><div class="input-with-suffix"><input id="pensionPercent" type="number" min="0" max="100" step="0.1" value="4.5"><span class="input-suffix">%</span></div><small id="pensionMonthly">Bolaget betalar cirka 2 250 kr/mån.</small></div>
+        <div class="field"><label for="insurance">Försäkring/mån</label><div class="input-with-suffix"><input id="insurance" type="number" min="0" step="100" value="500"><span class="input-suffix">kr/mån</span></div></div>
+        <div class="field"><label for="computer">Dator/mån</label><div class="input-with-suffix"><input id="computer" type="number" min="0" step="100" value="500"><span class="input-suffix">kr/mån</span></div></div>
+      </div>
+      <div class="three">
+        <div class="field"><label for="mobile">Mobil och abonnemang/mån</label><div class="input-with-suffix"><input id="mobile" type="number" min="0" step="100" value="500"><span class="input-suffix">kr/mån</span></div></div>
+        <div class="field"><label for="other">Övriga kostnader/mån</label><div class="input-with-suffix"><input id="other" type="number" min="0" step="500" value="3000"><span class="input-suffix">kr/mån</span></div><small>Övriga personalkostnader utöver pension, försäkring, dator och mobil.</small></div>
+        <div class="field"><label for="vacationDays">Antal semesterdagar</label><div class="input-with-suffix"><input id="vacationDays" type="number" min="0" max="366" step="1" value="25"><span class="input-suffix">dagar</span></div></div>
+      </div>
+      <div class="divider"></div>
+      <h3>Skatter och utdelning</h3>
+      <div class="three">
+        <div class="field"><label for="employer">Arbetsgivaravgift</label><div class="input-with-suffix"><input id="employer" type="number" min="0" max="100" step="0.01" value="31.42"><span class="input-suffix">%</span></div></div>
+        <div class="field"><label for="pensionTax">Särskild pensionsskatt</label><div class="input-with-suffix"><input id="pensionTax" type="number" min="0" max="100" step="0.01" value="24.26"><span class="input-suffix">%</span></div></div>
+        <div class="field"><label for="corporateTax">Bolagsskatt</label><div class="input-with-suffix"><input id="corporateTax" type="number" min="0" max="100" step="0.1" value="20.6"><span class="input-suffix">%</span></div></div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="qualifyingLimit">Antaget kvalificerat gränsbelopp/år <button type="button" class="info-toggle" data-info-target="qualifyingLimitInfo" aria-expanded="false" aria-controls="qualifyingLimitInfo" aria-label="Visa vad kvalificerat gränsbelopp betyder">i</button></label>
+          <div class="input-with-suffix"><input id="qualifyingLimit" type="number" min="0" step="10000" value="275000"><span class="input-suffix">kr/år</span></div>
+          <small>Hela gränsbeloppet används som maximal kvalificerad utdelning i denna förenklade beräkning.</small>
+          <div class="info-content" id="qualifyingLimitInfo" hidden><strong>Det är inte en skatt och inte skatt på lönen.</strong> Gränsbeloppet är en del av 3:12-reglerna och visar det belopp som kan räknas som kvalificerad utdelning det aktuella året. Denna kalkylator använder hela gränsbeloppet som maximal utdelning och beräknar nettobeloppet efter den angivna skattesatsen för kvalificerad utdelning. Sidan beräknar inte ditt faktiska gränsbelopp; räkna ut det enligt förenklingsregeln eller huvudregeln hos Skatteverket eller din rådgivare och ange resultatet här. “Bolagsskatt” är bolagets skatt på årets resultat. Utdelningsskatt är däremot en skatt du betalar på dina privata inkomster.</div>
+        </div>
+        <div class="field">
+          <label for="netDividendFromLimit">Maximal utdelning efter skatt/år</label>
+          <div class="input-with-suffix"><input id="netDividendFromLimit" type="text" value="218 185 kr" readonly aria-label="Maximal utdelning efter skatt per år"><span class="input-suffix">kr/år</span></div>
+          <small>Beräknad nettoutdelning: kvalificerat gränsbelopp minus utdelningsskatt.</small>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="qualifiedRate">Skattesats på kvalificerad utdelning</label><div class="input-with-suffix"><input id="qualifiedRate" type="number" min="0" max="100" step="0.01" value="20.66"><span class="input-suffix">%</span></div><small>Verktyget använder din angivna procentsats; kontrollera individuellt.</small></div>
+      </div>
+      <div class="actions"><button class="action secondary" id="reset" type="button">Återställ</button><button class="action" id="print" type="button">Skriv ut / PDF</button></div>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <h2>Vad återstår i bolaget</h2>
+      <p class="note">Förenklad planering. Belopp per år och exklusive moms.</p>
+      <div class="summary">
+        <div class="stat"><span>Beräknad kundintäkt/år</span><strong id="ownerRevenue">–</strong></div>
+        <div class="stat"><span>Dina fakturerbara timmar/år</span><strong id="ownerBillable">–</strong></div>
+        <div class="stat"><span>Bolagets totalkostnad för dig</span><strong id="ownerCost">–</strong></div>
+        <div class="stat"><span>Resultat före bolagsskatt</span><strong id="preTaxProfit">–</strong></div>
+        <div class="stat"><span>Bolagets skatt på bolagsresultatet</span><strong id="corporateTaxAmount">–</strong></div>
+        <div class="stat positive" id="afterTaxProfitCard"><span>Beräknat resultat efter bolagsskatt</span><strong id="afterTaxProfit">–</strong></div>
+      </div>
+      <div class="rows" id="costBreakdown"></div>
+      <div class="comparison">
+        <div class="option"><h3>Din lön</h3><strong id="netSalary">–</strong><small id="salaryNote">Netto före andra avdrag och eventuella inkomstbaserade ersättningar.</small></div>
+        <div class="option"><h3>Din utdelning i plånboken</h3><strong id="netDividend">–</strong><small id="dividendNote">–</small></div>
+      </div>
+      <div class="callout" id="ownerSummary">–</div>
+      <div class="rows">
+        <div class="line"><span>Ägarlöns bruttobelopp</span><strong id="salaryGross">–</strong></div>
+        <div class="line"><span>Utdelning efter skatteantagande</span><strong id="dividendNetDetail">–</strong></div>
+        <div class="line total"><span>Din beräknade utbetalning totalt</span><strong id="ownerTakeHome">–</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="rates-panel" aria-labelledby="updateTitle" style="padding:18px">
+    <div class="update-row">
+      <h2 id="updateTitle" style="margin:0;font-size:17px">Hämta uppdaterade värden</h2>
+      <div class="update-action">
+        <button class="action" id="fetchRates" type="button">Hämta senaste siffrorna</button>
+        <p class="rate-feedback" id="fetchRatesFeedback" aria-hidden="true" hidden></p>
+      </div>
+    </div>
+    <h3 style="margin-top:14px;margin-bottom:5px">Källor</h3>
+    <div class="source-list">
+      <a href="https://www.skatteverket.se/foretag/arbetsgivare" target="_blank" rel="noopener noreferrer">Skatteverket – arbetsgivare</a>
+      <a href="https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/aktiebolag.4.5c13cb6b1198121ee8580002546.html" target="_blank" rel="noopener noreferrer">Skatteverket – aktiebolag och bolagsskatt</a>
+      <a href="https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/" target="_blank" rel="noopener noreferrer">SCB – Prisbasbelopp och KPI</a>
+      <a href="https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/arbetsgivaravgifter.4.233f91f71260075abe8800020817.html" target="_blank" rel="noopener noreferrer">Skatteverket – arbetsgivaravgifter</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="faqTitle" style="margin-top:22px">
+    <h2 id="faqTitle">Vanliga frågor om ägarlön och utdelning</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Varifrån kommer startvärdena i kalkylatorn?</summary>
+        <p>Startvärdena är pedagogiska exempel som bara visar hur uträkningen fungerar. Timpris, arbetstid, bolagskostnader, lön, pension och gränsbelopp kommer inte från ett automatiskt uppslag. Ersätt dem med uppgifter från bolagets budget eller årsredovisning, eget lönebesked och beräkning av aktuellt 3:12-gränsbelopp.</p>
+      </details>
+      <details>
+        <summary>Vad är syftet med lönekalkylatorn?</summary>
+        <p>Syftet är att hjälpa dig som äger ett aktiebolag att se vad det kostar bolaget att betala dig lön och hur mycket som kan återstå för utdelning. Du kan ange eget kundtimpris, arbetstid, semester, pension och bolagets övriga kostnader.</p>
+      </details>
+      <details>
+        <summary>Räknas ägarlön som vanlig anställningslön?</summary>
+        <p>Ja, lön till dig som aktiebolagsägare går normalt genom samma lön, arbetsgivaravgift, preliminär skatt och pensionsregler som annan anställningslön. Skatteverket kan ändå ställa särskilda krav på marknadsmässighet och löpande utbetalning.</p>
+      </details>
+      <details>
+        <summary>Hur fungerar gränsbeloppet i 3:12-reglerna?</summary>
+        <p>Gränsbeloppet är inte en skatt och inte skatt på lönen. Det är en planeringsnivå för den maximala kvalificerade utdelning som kan beräknas det aktuella året. Gränsbeloppet räknas enligt huvudregeln eller förenklingsregeln. Kalkylatorn använder det belopp du anger och ersätter inte beräkningen hos Skatteverket.</p>
+      </details>
+      <details>
+        <summary>Är utdelning billigare än lön?</summary>
+        <p>Det beror på kvalificeringskraven, gränsbeloppet, bolagsskatten, din kommunala och statliga inkomstskatt samt bolagets likviditet. En högre lön kan ge pensionsgrundande inkomst och socialförsäkring men ökar arbetsgivaravgiften och lönekostnaden.</p>
+      </details>
+      <details>
+        <summary>Kan utdelningen vara större än årets vinst?</summary>
+        <p>Nej. Utdelningen måste följa aktiebolagslagen och bolagets förbehållsbelopp/fritt eget kapital. Ett positivt resultat eller kvarvarande likviditet räcker inte ensamt för att utdelning ska vara tillåten.</p>
+      </details>
+      <details>
+        <summary>Kan resultatet användas som skattebesked?</summary>
+        <p>Nej. Kalkylatorn är en förenklad planeringsmodell. Kontrollera aktuella regler för besked av lönekravet, gränsbelopp, 3:12-regler, kapitalunderlag och utdelningsutrymme före beslut.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="sourceTitle" style="margin-top:22px">
+    <h2 id="sourceTitle">Kontrollera mot myndigheter</h2>
+    <div class="source-list">
+      <a href="https://www.skatteverket.se/foretag/arbetsgivare" target="_blank" rel="noopener noreferrer">Skatteverket – löner och arbetsgivaravgifter</a>
+      <a href="https://www.skatteverket.se/foretag/utdelningochforetagsforsaljning/aktiebolag" target="_blank" rel="noopener noreferrer">Skatteverket – aktiebolag och utdelning</a>
+      <a href="https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/aktiebolag.4.5c13cb6b1198121ee8580002546.html" target="_blank" rel="noopener noreferrer">Skatteverket – aktiebolag och bolagsskatt</a>
+      <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005550_sfs-2005-551/" target="_blank" rel="noopener noreferrer">Riksdagen – aktiebolagslagen</a>
+    </div>
+  </section>
+
+  <footer class="note" style="margin-top:22px"><strong>Viktigt:</strong> Planeringskalkyl, inte skatte- eller juridisk rådgivning. Kontrollera lönebesked, pensionsavtal, gränsbelopp, utdelningsutrymme och gällande skattesatser innan beslut.</footer>
+  <div class="signature">En kalkylator från <a href="https://www.qualion.se" target="_blank" rel="noopener noreferrer">Qualion Consulting AB</a>.</div>
+</main>
+<script src="shared-calculator.js"></script>
+<script>
+'use strict';
+const money=n=>new Intl.NumberFormat('sv-SE',{style:'currency',currency:'SEK',maximumFractionDigits:0}).format(n||0);
+const pct=n=>n/100;
+const val=id=>{const el=document.getElementById(id);return el?Number(el.value.replace(',','.'))||0:0};
+function row(label,value){return `<div class="line"><span>${label}</span><strong>${money(value)}</strong></div>`}
+function render(){
+  const billable=Math.max(0,val('eAnnualHours')-val('eVacationDays')*8)*pct(val('eWorkPercent'));
+  const revenue=val('eRate')*billable;
+  const companyCosts=val('companyCosts');
+  const salary=val('salary')*12;
+  const salaryTax=pct(val('salaryTax'));
+  const vacationSupplement=val('vacation')/100*val('vacationDays')*val('salary');
+  const pension=val('salary')*pct(val('pensionPercent'))*12;
+  const insurance=(val('insurance')+val('computer')+val('mobile')+val('other'))*12;
+  const employer=pct(val('employer'));
+  const pensionTax=pct(val('pensionTax'));
+  const corporate=pct(val('corporateTax'));
+  const employerCost=(salary+vacationSupplement)*employer;
+  const pensionCost=pension+pension*pensionTax;
+  const ownerCost=salary+vacationSupplement+employerCost+pensionCost+insurance;
+  const preTaxProfit=revenue-companyCosts-ownerCost;
+  const corporateTaxAmount=Math.max(0,preTaxProfit)*corporate;
+  const afterTaxProfit=preTaxProfit-corporateTaxAmount;
+  const qualifyingLimit=Math.max(0,val('qualifyingLimit'));
+  const dividend=qualifyingLimit;
+  const dividendTax=dividend*pct(val('qualifiedRate'));
+  const netDividend=Math.max(0,dividend-dividendTax);
+  const grossMonthly=val('salary');
+  const netMonthly=grossMonthly*(1-salaryTax);
+  const netAnnualSalary=netMonthly*12;
+  const ownerTakeHome=netAnnualSalary+netDividend;
+
+  document.getElementById('ownerRevenue').textContent=money(revenue);
+  document.getElementById('ownerBillable').textContent=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(billable)+' h';
+  document.getElementById('ownerCost').textContent=money(ownerCost);
+  document.getElementById('preTaxProfit').textContent=money(preTaxProfit);
+  document.getElementById('corporateTaxAmount').textContent=money(corporateTaxAmount);
+  document.getElementById('afterTaxProfit').textContent=money(afterTaxProfit);
+  const afterTaxCard=document.getElementById('afterTaxProfitCard');
+  if(afterTaxCard)afterTaxCard.className='stat '+(afterTaxProfit>=0?'positive':'negative');
+  document.getElementById('pensionMonthly').textContent=`Bolaget betalar cirka ${money(val('salary')*pct(val('pensionPercent')))}/mån.`;
+  document.getElementById('costBreakdown').innerHTML=row('Din bruttolön',salary)+row('Semestertillägg',vacationSupplement)+row('Arbetsgivaravgift',employerCost)+row('Tjänstepension',pension)+row('Särskild pensionsskatt',pension*pensionTax)+row('Försäkring och övrigt',insurance)+`<div class="line total"><span>Bolagets totalkostnad för dig</span><strong>${money(ownerCost)}</strong></div>`;
+  document.getElementById('netSalary').textContent=money(netAnnualSalary);
+  document.getElementById('salaryGross').textContent=money(salary);
+  document.getElementById('netDividend').textContent=money(netDividend);
+  document.getElementById('dividendNetDetail').textContent=money(netDividend);
+  document.getElementById('netDividendFromLimit').value=money(netDividend);
+  document.getElementById('ownerTakeHome').textContent=money(ownerTakeHome);
+  document.getElementById('dividendNote').textContent=`Maximalt gränsbelopp: ${money(dividend)}. Utdelningsskatt: ${money(dividendTax)}.`;
+  document.getElementById('ownerSummary').innerHTML=`<strong>Planering:</strong> Efter bolagsskatt finns ${money(afterTaxProfit)} i resultat. Det maximala kvalificerade gränsbeloppet på ${money(dividend)} ger ${money(netDividend)} i plånboken efter utdelningsskatt.`;
+}
+for(const id of ['companyCosts','salary','salaryTax','vacation','pensionPercent','insurance','computer','mobile','other','vacationDays','employer','pensionTax','corporateTax','qualifyingLimit','qualifiedRate','eRate','eWorkPercent','eAnnualHours','eVacationDays']){
+  const input=document.getElementById(id);
+  if(input)input.addEventListener('input',render);
+}
+const resetButton=document.getElementById('reset');
+if(resetButton)resetButton.addEventListener('click',()=>{
+  const defaults={companyCosts:50000,salary:50000,salaryTax:32,vacation:.43,pensionPercent:4.5,insurance:500,computer:500,mobile:500,other:3000,vacationDays:25,employer:31.42,pensionTax:24.26,corporateTax:20.6,qualifyingLimit:275000,qualifiedRate:20.66,eRate:950,eWorkPercent:100,eAnnualHours:2000,eVacationDays:25};
+  for(const [id,value] of Object.entries(defaults))document.getElementById(id).value=value;
+  document.getElementById('eAnnualHours').dispatchEvent(new Event('input',{bubbles:true}));
+  render();
+});
+const printButton=document.getElementById('print');
+if(printButton)printButton.addEventListener('click',()=>window.print());
+document.querySelectorAll('.info-toggle').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const panel=document.getElementById(button.dataset.infoTarget);
+    if(!panel)return;
+    const expanding=panel.hidden;
+    document.querySelectorAll('.info-content').forEach(openPanel=>{
+      openPanel.hidden=true;
+      openPanel.classList.remove('owner-info-popover');
+      const openButton=document.querySelector(`[data-info-target="${openPanel.id}"]`);
+      if(openButton){
+        openButton.setAttribute('aria-expanded','false');
+        const openField=openButton.closest('.field');
+        openField?.classList.remove('info-open');
+        if(openField)openField.appendChild(openPanel);
+      }
+    });
+    if(!expanding){
+      return;
+    }
+
+    const field=button.closest('.field');
+    const grid=field?field.parentElement:null;
+    if(button.dataset.inlineInfo==='true'){
+      panel.hidden=false;
+    }else if(grid){
+      panel.classList.add('owner-info-popover');
+      grid.appendChild(panel);
+      panel.hidden=false;
+    }else{
+      panel.hidden=false;
+    }
+    button.setAttribute('aria-expanded',String(expanding));
+    if(field)field.classList.toggle('info-open',expanding);
+    if(!expanding){
+      panel.classList.remove('owner-info-popover');
+      if(field)field.appendChild(panel);
+    }
+  });
+});
+QualionShared.initAssignment(render);
+QualionShared.initRates({onUpdated:render});
+render();
+</script>
+</body>
+</html>

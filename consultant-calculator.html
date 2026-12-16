@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2C353C">
+<meta name="description" content="Gratis kalkylator för aktiebolag som jämför kostnaden för att anställa en konsult eller anlita en underkonsult. Räkna på lön, arvode, timpris, risk och vinst.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Konsultkalkylator – anställ eller anlita">
+<meta property="og:description" content="Jämför kostnad, timpris, vinst och risk när ditt aktiebolag anställer konsult eller anlitar underkonsult.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Konsultkalkylator – anställ eller anlita">
+<meta name="twitter:description" content="Gratis kostnadsjämförelse för anställd konsult och underkonsult i ett svenskt aktiebolag.">
+<title>Konsultkalkylator – anställ eller anlita</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för anställda och underkonsulter i aktiebolag",
+      "description": "Kostnadsfri kalkylator som jämför anställning av konsult med anlitande av underkonsult.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Qualion Consulting AB",
+        "url": "https://www.qualion.se"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur räknar jag ut kostnaden för en anställd konsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kalkylatorn räknar den totala årskostnaden från bruttolön, semestertillägg, arbetsgivaravgift, pension, särskild pensionsskatt samt försäkring, utrustning och övriga personalkostnader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad kostar det att anlita en underkonsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kalkylatorn jämför underkonsultens timarvode exklusive moms med bolagets administration, försäkring, kreditförlust och önskat resultat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "När är det billigare att anställa än att anlita underkonsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det beror på konsultens fakturerbara timmar, timpris, lön, underkonsultarvode och bolagets fasta kostnader. Jämförvyn visar break-even och mått som krävs för samma vinstnivå."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan kalkylatorn användas av ett aktiebolag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Kalkylatorn är utformad för ett svenskt aktiebolag och kan jämföra kostnader, bolagsskatt, kundpris och vinst efter skatt för de två uppläggen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan resultatet användas som skatte- eller juridisk rådgivning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Resultatet är en förenklad planeringskalkyl. Kontrollera antaganden och gällande regler hos Skatteverket, försäkringsgivare, redovisningskonsult eller jurist."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--ink:#2c353c;--muted:#59666c;--paper:#f4f6f6;--white:#fff;--blue:#007080;--blue-deep:#005a67;--cyan:#007080;--line:#dce3e4;--green:#16845b;--red:#b84d43;font-family:"Open Sans",Arial,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#edf3fb 0,#f7f9fc 320px,var(--paper) 100%)}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.wrap{max-width:1240px;margin:auto;padding:30px 18px 56px}h1{font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-.055em;margin:0 0 10px}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 16px}h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:#52647a}
+.lead{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:670px;margin:0}.topbar{min-height:150px;display:flex;align-items:flex-end;padding:36px 38px 28px;background:var(--ink);border-radius:22px 22px 8px 8px;color:#fff;position:relative;overflow:hidden;margin-bottom:14px}.topbar:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(127,214,222,.24);border-radius:50%;right:-70px;top:-155px;box-shadow:0 0 0 42px rgba(127,214,222,.025),0 0 0 84px rgba(127,214,222,.018)}.topbar .lead{color:#e1e9ea}.topbar h1{max-width:690px;font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.045em}.topbar h1:after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd6de;margin-left:10px;vertical-align:.14em}
+.data{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.chip{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted);box-shadow:0 4px 14px rgba(16,36,62,.03)}.chip strong{color:var(--ink)}
+.tabs{position:sticky;top:8px;z-index:20;display:flex;gap:6px;padding:6px;margin-bottom:18px;width:max-content;max-width:100%;border:1px solid rgba(221,230,240,.9);border-radius:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(16,36,62,.08)}.tab{border:0;background:transparent;color:#52647a;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer;transition:background .18s ease,color .18s ease}.tab:hover{background:#edf3f9}.tab.active{background:var(--ink);color:#fff;box-shadow:0 5px 14px rgba(16,36,62,.18)}
+.layout{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(330px,1.08fr);gap:18px}.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 50px rgba(16,36,62,.07)}.layout:not(.hidden)>.panel{animation:reveal .38s cubic-bezier(.2,.8,.2,1) both}@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.field{margin-bottom:16px}.field label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:750;margin-bottom:8px}.field small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+input,select{width:100%;padding:12px 13px;border:1px solid #ccd7e5;border-radius:10px;font:inherit;color:var(--ink);background:#fbfdff;transition:border .15s ease,box-shadow .15s ease,background .15s ease}input:hover,select:hover{border-color:#aab9cb}input:focus,select:focus{outline:none;border-color:#79a4d9;background:#fff;box-shadow:0 0 0 4px rgba(21,89,183,.09)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.divider{border-top:1px solid var(--line);margin:22px 0}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f7fc;border:1px solid #edf2f7;border-radius:12px;padding:17px;transition:transform .18s ease}.stat:hover{transform:translateY(-2px)}.stat span{font-size:12px;color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:clamp(19px,2.5vw,27px);letter-spacing:-.055em}.positive{background:#edf8f3;border-color:#d5ebdf}.negative{background:#fff1ef;border-color:#f2dad6}
+.rows{margin-top:18px}.line{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #edf0f4;padding:11px 1px;font-size:13.5px}.line strong{white-space:nowrap}.line.total{font-weight:800;font-size:16px;border-top:2px solid #ccd7e5;margin-top:8px}
+.bar{height:16px;display:flex;border-radius:8px;overflow:hidden;background:#e8edf4;margin:16px 0 8px}.bar>div{height:100%;transition:width .35s ease}.legend{font-size:12px;color:var(--muted);line-height:2}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.note{color:var(--muted);font-size:12.5px;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.action{background:var(--blue);border:0;border-radius:10px;padding:12px 16px;color:#fff;font:inherit;font-weight:750;cursor:pointer;box-shadow:0 8px 20px rgba(21,89,183,.16);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}button.action:hover{background:var(--blue-deep);transform:translateY(-2px);box-shadow:0 12px 24px rgba(21,89,183,.21)}button.secondary{background:#edf3fa;color:#174278;box-shadow:none}
+.compare{overflow-x:auto;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f3f7fb;color:#52647a;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.hidden{display:none!important}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:94px;background:linear-gradient(145deg,#fff,#f8fafc)}.kpi span{display:block;color:var(--muted);font-size:11.5px}.kpi strong{display:block;margin-top:8px;font-size:20px;letter-spacing:-.035em}
+.risk-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.risk-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px}.risk-score{display:flex;align-items:center;gap:12px;margin:12px 0}.risk-badge{display:grid;place-items:center;min-width:100px;min-height:42px;padding:9px 13px;border:1px solid;border-radius:9px;font-size:13px;font-weight:850;letter-spacing:.01em;text-align:center}.risk-badge.insignificant{background:#eaf6ef;color:#187346;border-color:#c4e3d0}.risk-badge.low{background:#fff8df;color:#8c6800;border-color:#eadb9d}.risk-badge.high{background:#fff0dc;color:#a4540b;border-color:#f0c995}.risk-badge.extreme{background:#ffebe9;color:#a7352c;border-color:#efc0bb}.risk-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.risk-scale span{padding:6px 3px;border-radius:5px;text-align:center;font-size:10px;font-weight:700;opacity:.58}.risk-scale span:nth-child(1){background:#16845b;color:#fff}.risk-scale span:nth-child(2){background:#d7ac19;color:#fff}.risk-scale span:nth-child(3){background:#dd7b1c;color:#fff}.risk-scale span:nth-child(4){background:#c4473e;color:#fff}.risk-scale span.active{opacity:1;box-shadow:0 0 0 2px #17314d inset}.risk-level{font-weight:800}.risk-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.risk-metric{padding:10px;border-radius:10px;background:#f4f7fb}.risk-metric span{display:block;color:var(--muted);font-size:11px}.risk-metric strong{display:block;margin-top:4px;font-size:16px}.risk-list{margin:8px 0 0;padding-left:19px;color:#42546a;font-size:13px;line-height:1.55}.risk-list li{margin:8px 0}.risk-tag{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;background:#fff0ee;color:#a43b32;font-size:10px;font-weight:800;vertical-align:1px}.risk-tag.medium{background:#fff7e6;color:#8a610c}.risk-caveat{padding:12px 14px;border:1px solid #dce5ef;border-radius:11px;background:#f4f7fb;color:#42546a;font-size:12.5px;line-height:1.5}.risk-summary{padding:15px 16px;margin:14px 0;border:1px solid #cad9eb;border-radius:12px;background:#f2f7fc;color:#243b58;font-size:14px;line-height:1.6}.risk-summary strong{color:var(--ink)}.risk-detail{margin:8px 0 14px;padding:10px 12px;border-left:3px solid #8eabc9;background:#f7f9fc;color:#52647a;font-size:12.5px;line-height:1.5}.risk-sources{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.employee-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:12px;padding:10px;margin:0 0 18px}.context-item{min-width:0;padding:4px}.context-item span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}.context-item strong{display:block;margin-top:4px;font-size:15px;white-space:nowrap}.context-item:last-child strong{line-height:1.2}
+.input-conversion{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding:8px 10px;border-radius:8px;background:#eef4fb;color:#355174;font-size:12px}.input-conversion strong{color:var(--blue)}
+.info-toggle{width:20px;height:20px;padding:0;border:0;border-radius:0;background:transparent;color:#005a67;font-size:13px;font-weight:800;line-height:1;cursor:pointer;transition:.18s}.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}.info-content{margin:8px 0 12px;padding:11px 12px;border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;background:#edf4fa;color:#526176;font-size:12.5px;line-height:1.5}.info-content[hidden]{display:none}.kpi small{display:block;margin-top:7px;color:var(--muted);font-size:11.5px;line-height:1.35}.distribution-label{display:inline-flex;align-items:center;gap:4px;margin-right:13px}
+.kpi{position:relative;display:grid;grid-template-rows:minmax(3.9em,auto) auto;align-content:start;min-width:0}
+.kpi>span{display:flex;align-items:flex-start;gap:6px;min-height:3.9em;line-height:1.3}
+.kpi-label{flex:1;min-width:0}
+.kpi>span .info-toggle{flex:0 0 14px;width:14px;height:18px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);font-size:13px;font-weight:800;line-height:1}
+.kpi>span .info-toggle:hover,.kpi>span .info-toggle[aria-expanded="true"]{background:transparent;border-color:transparent;color:var(--blue-deep)}
+.kpi strong{font-variant-numeric:tabular-nums}
+.kpi-grid>.kpi-info-popover{grid-column:1/-1;margin:0}
+@media(max-width:900px){.kpi{grid-template-rows:minmax(2.6em,auto) auto}.kpi>span{min-height:2.6em}}
+@media(max-width:500px){.kpi{grid-template-rows:auto auto}.kpi>span{min-height:0}}
+.salary-fields .field>label{min-height:3.9em;align-items:flex-start}
+@media(max-width:500px){.salary-fields .field>label{min-height:0}}
+.update-panel{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(16,36,62,.05)}.update-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.update-status{color:var(--muted);font-size:12.5px}.update-status.success{color:var(--green)}.update-status.error{color:var(--red)}.source-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.source-list a{color:#174278;text-decoration:none;border:1px solid #cfdaea;border-radius:999px;padding:7px 10px;font-size:12px;transition:.18s}.source-list a:hover{background:#edf4fb;transform:translateY(-1px)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{min-height:125px}}
+@media(max-width:700px){.risk-layout{grid-template-columns:1fr}}
+@media(max-width:500px){.wrap{padding:12px 10px 32px}.topbar{min-height:140px;padding:26px 18px 22px;border-radius:16px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible}.tab{min-height:44px;padding:10px 8px;white-space:normal}.panel{padding:17px}.two,.three{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}.employee-context{grid-template-columns:1fr}.field label{line-height:1.4}.line{gap:10px;align-items:flex-start}.source-list a{min-height:42px;display:inline-flex;align-items:center}.actions button{min-height:44px}}
+@media(hover:hover) and (pointer:fine){button.action, .tab, .source-list a{will-change:transform}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(min-width:501px){
+.salary-fields>.field,.equipment-costs>.field,.assumption-fields>.field{display:flex;flex-direction:column}
+.salary-fields>.field>label,.equipment-costs>.field>label,.assumption-fields>.field>label{height:3.9em;min-height:3.9em;align-items:flex-start}
+.salary-fields>.field>.input-with-suffix,.equipment-costs>.field>.input-with-suffix,.assumption-fields>.field>.input-with-suffix{margin-top:0}
+}
+@media(max-width:500px){
+.salary-fields>.field>label,.equipment-costs>.field>label,.assumption-fields>.field>label{min-height:0}
+}
+@media print{.tabs,.actions,.update-panel{display:none}.wrap{max-width:none;padding:10px}.topbar{min-height:90px;padding:20px}.panel{box-shadow:none;break-inside:avoid}}
+:root{color-scheme:light}
+body{background:linear-gradient(180deg,#e9eeee 0,#f7f8f8 320px,var(--paper) 100%)}
+.chip{border-color:#d6e0e1}
+.tab:hover{background:#e8f1f1}
+.tab.active{box-shadow:0 5px 14px rgba(44,53,60,.18)}
+input:focus,select:focus{border-color:#007080;box-shadow:0 0 0 4px rgba(0,112,128,.12)}
+button.action{min-height:44px;background:var(--blue);box-shadow:0 8px 20px rgba(0,112,128,.18)}
+button.action:hover{background:var(--blue-deep);box-shadow:0 12px 24px rgba(0,112,128,.22)}
+button.secondary{background:#edf2f2;color:#005a67}
+.info-toggle{display:inline-grid;place-items:center;position:relative;width:20px;height:20px;flex:none;color:#005a67;font-size:13px;line-height:1}
+.info-toggle::after{content:"";position:absolute;inset:-2px}
+.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}
+.info-toggle:hover{color:var(--blue-deep)}
+.source-list a{color:#005a67;border-color:#bfd2d4}
+.source-list a:hover{background:#e8f1f1}
+.topbar h1:after{display:none}
+.signature a{color:#007080;font-weight:700;text-decoration:underline;text-decoration-color:#7fd6de;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+@media(max-width:500px){.topbar h1{font-size:clamp(32px,9vw,44px)}input,select{min-height:46px;font-size:16px}.info-toggle{width:20px;height:20px}.tab{font-size:14px}}
+.equipment-costs{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.equipment-costs .field>label{min-height:2.7em;align-items:flex-start;font-size:12px;line-height:1.35}
+.assumption-fields .field>label{min-height:2.8em;align-items:flex-start}
+@media(max-width:500px){.assumption-fields .field>label{min-height:0;align-items:center}}
+@media(max-width:340px){.equipment-costs .field>label{min-height:0;align-items:center}}
+.rates-panel{margin:14px 0 18px;padding:4px 18px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.82)}
+.rates-heading{margin:0;padding:12px 0 9px;color:#52647a;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.rates-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rate-item{min-width:0;padding:9px 14px 10px;border-right:1px solid var(--line)}
+.rate-item:first-child{padding-left:0}
+.rate-item:last-child{padding-right:0;border-right:0}
+.rate-label{display:block;min-height:2.5em;color:var(--muted);font-size:12px;line-height:1.35}
+.rate-item strong{display:block;color:var(--ink);font-size:clamp(17px,2vw,21px);line-height:1.25;font-variant-numeric:tabular-nums}
+.rate-status{margin:7px 0 0;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.4}
+.rate-status.success{color:var(--green)}
+.rate-status.error{color:var(--red)}
+.update-action{display:grid;justify-items:end;gap:6px;max-width:480px}
+.rate-feedback{margin:0;color:var(--muted);font-size:12px;line-height:1.4;text-align:right}
+.rate-feedback.success{color:var(--green)}
+.rate-feedback.error{color:var(--red)}
+.actions button.secondary:hover{background:#e2ecec;color:#2c353c;box-shadow:none;transform:none}
+.tab.active:hover,.tab.active:focus-visible{background:var(--blue-deep);color:#fff}
+.tab:not(.active):hover{background:#e8f1f1;color:var(--ink)}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;align-items:start}
+.source-list a{display:flex;align-items:center;min-height:30px;padding:3px 0;border:0;border-radius:0;background:transparent;color:#007080;font-size:12px;line-height:1.4;text-decoration:underline;text-decoration-color:#7fd6de;text-underline-offset:3px;transform:none}
+.source-list a:hover{background:transparent;color:#2c353c;text-decoration-color:#007080;transform:none}
+.source-heading{text-transform:none;letter-spacing:0;font-size:13px;font-weight:750;color:var(--ink)}
+@media(max-width:700px){.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rate-item:nth-child(2){border-right:0}.rate-item:nth-child(n+3){border-top:1px solid var(--line)}.rate-item:nth-child(3){padding-left:0}.rate-label{min-height:0;margin-bottom:4px}}
+@media(max-width:600px){.source-list{grid-template-columns:1fr;gap:0}}
+.result-period{margin:-8px 0 12px}
+.result-hours strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.assignment-fields .field label{min-height:32px}
+.pension-fields .field>label{min-height:2.8em;align-items:flex-start}
+@media(max-width:500px){.pension-fields .field>label{min-height:0}}
+.input-with-suffix{position:relative}
+.input-with-suffix input{padding-right:58px}
+.input-with-suffix.wide-suffix input{padding-right:82px}
+.input-suffix{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);font-size:12px;white-space:nowrap;pointer-events:none}
+.comparison-overview{margin:0 0 20px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#f8fafb}
+.comparison-overview h3{margin:0 0 10px}
+.compare-insight{margin:0 0 12px;padding:11px 13px;border:1px solid #d5e0e1;border-radius:10px;background:#edf4f4;color:var(--ink);font-size:14px;font-weight:750;line-height:1.5}
+.compare-insight.positive{background:#edf8f3;border-color:#cfe7d9;color:#17633f}
+.compare-insight.caution{background:#fff7e6;border-color:#ead9a6;color:#765600}
+.compare-insight.neutral{background:#f1f5f8;border-color:#dbe4eb;color:#455763}
+.compare-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.compare-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.compare-card h4{margin:0 0 12px;font-size:14px}
+.compare-card-metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid #edf0f4}
+.compare-card-metric span,.compare-card-row span{color:var(--muted);font-size:12px}
+.compare-card-metric strong{font-size:20px;letter-spacing:-.03em;white-space:nowrap}
+.compare-card-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
+.compare-status{font-size:12px;text-align:right}
+.compare-status.good{color:#187346}
+.compare-status.bad{color:#a7352c}
+.compare-status.same{color:var(--muted)}
+.compare-card .risk-badge{min-width:0;min-height:0;padding:5px 8px;border-radius:7px;font-size:11px}
+.compare-card small{display:block;margin-top:10px;color:var(--muted);font-size:11px;line-height:1.4}
+.compare-risk-note{margin:12px 0 4px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.compare-risk-link{padding:4px 0;border:0;background:transparent;color:#007080;font:inherit;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.compare-risk-link:hover{color:#2c353c}
+.target-controls{margin:0 0 14px;padding:13px;border:1px solid #dfe7e8;border-radius:11px;background:#fff}
+.target-controls h4{margin:0 0 10px;font-size:13px}
+.target-control-fields .field{margin-bottom:4px}
+.target-control-fields .field>label{min-height:34px;align-items:flex-start}
+.target-controls .note{margin:8px 0 0}
+.compare-goal-metric{padding:10px 0;border-bottom:1px solid #edf0f4}
+.compare-goal-metric>span{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.compare-goal-metric>strong{display:block;margin-top:4px;font-size:18px}
+.compare-goal-metric>small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+.goal-summary{margin:8px 0 0;padding:10px 12px;border:1px solid #d5e0e1;border-radius:9px;background:#f1f5f8;color:#455763;font-size:12.5px;font-weight:750;line-height:1.45}
+.goal-summary.good{background:#edf8f3;border-color:#cfe7d9;color:#17633f}
+.goal-summary.caution{background:#fff7e6;border-color:#ead9a6;color:#765600}
+.goal-summary.bad{background:#ffebe9;border-color:#efc0bb;color:#a7352c}
+.compare-goal-completion{padding:10px 0;border-bottom:1px solid #edf0f4}
+.compare-goal-completion .compare-card-row{padding-top:0}
+.compare-card-detail{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.4}
+@media(max-width:600px){.comparison-overview{padding:13px}.compare-cards{grid-template-columns:1fr}.compare-card-metric strong{font-size:18px}}
+@media(max-width:500px){.target-control-fields .field>label{min-height:0}}
+input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weight:750}
+.pension-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pension-switch{display:inline-flex;align-items:center;gap:7px;position:relative;font-size:11px;font-weight:750;color:var(--muted);cursor:pointer}
+.pension-switch input{position:absolute;width:1px;height:1px;opacity:0}
+.pension-switch-track{width:36px;height:21px;border-radius:999px;background:#aeb9bd;transition:background .18s ease;position:relative;flex:none}
+.pension-switch-track:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s ease}
+.pension-switch input:checked+.pension-switch-track{background:var(--blue)}
+.pension-switch input:checked+.pension-switch-track:after{transform:translateX(15px)}
+.pension-switch input:focus-visible+.pension-switch-track{outline:3px solid #ffbf47;outline-offset:2px}
+.pension-switch-state{min-width:20px}
+.faq-list{display:grid;gap:8px}
+.faq-list details{border:1px solid #e1e7e8;border-radius:10px;background:#fbfcfc}
+.faq-list summary{padding:14px 16px;font-weight:750;color:var(--ink);cursor:pointer}
+.faq-list details[open] summary{border-bottom:1px solid #e1e7e8}
+.faq-list details p{margin:0;padding:13px 16px;color:var(--muted);line-height:1.55}
+.site-nav{position:absolute;top:18px;right:18px;display:flex;gap:6px;z-index:2}
+.site-nav a{padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-size:12px;font-weight:750;text-decoration:none}
+.site-nav a:hover,.site-nav a.active{background:rgba(255,255,255,.12)}
+@media(max-width:500px){.site-nav{top:10px;right:10px}.site-nav a{font-size:11px;padding:7px 8px}.topbar{padding-top:58px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <nav class="site-nav" aria-label="Kalkylatorer">
+      <a class="active" href="consultant-calculator.html" aria-current="page">Konsultkalkylator</a>
+      <a href="owner-calculator.html">Lön och utdelning</a>
+    </nav>
+    <div><h1>Anställ eller anlita</h1><p class="lead">Jämför vad det kostar att anställa en konsult eller anlita en underkonsult i ditt aktiebolag.</p></div>
+  </header>
+  <section class="rates-panel" aria-label="Aktuella skatte- och prisuppgifter">
+    <h2 class="rates-heading">Aktuella beräkningsvärden</h2>
+    <div class="rates-grid">
+      <div class="rate-item"><span class="rate-label">Prisbasbelopp <span id="pbbYear">2027</span></span><strong id="pbbValue">59 600 kr</strong></div>
+      <div class="rate-item"><span class="rate-label">Arbetsgivaravgift</span><strong id="employerRateChip">31,42%</strong></div>
+      <div class="rate-item"><span class="rate-label">Bolagsskatt</span><strong id="corporateRateChip">20,6%</strong></div>
+      <div class="rate-item"><span class="rate-label">Särskild pensionsskatt</span><strong id="pensionTaxRateChip">24,26%</strong></div>
+    </div>
+    <p class="rate-status" id="updateStatus" role="status">Standardvärden visas. Senast kontrollerad mot källorna: inte hämtad ännu.</p>
+  </section>
+  <section class="panel" aria-labelledby="sharedJobTitle" style="margin-bottom:18px">
+    <h2 id="sharedJobTitle">Uppdrag och arbetstid</h2>
+    <p class="note" style="margin:-8px 0 16px">Dessa värden används i alla vyer. Ändringar slår igenom direkt och återställs när sidan uppdateras.</p>
+    <div class="two assignment-fields">
+      <div class="field"><label for="eRate">Bolaget kommer att fakturera kund (kr/tim)</label><div class="input-with-suffix"><input id="eRate" type="number" min="0" step="25" value="950"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
+      <div class="field">
+        <label for="eWorkPercent">Konsulten kommer att arbeta (%)</label>
+        <div class="input-with-suffix">
+          <input id="eWorkPercent" type="number" min="0" max="100" step="1" value="100">
+          <span class="input-suffix" aria-hidden="true">%</span>
+        </div>
+        <small>Ange hur stor del av heltid som konsulten arbetar i uppdraget.</small>
+      </div>
+    </div>
+    <div class="two assignment-fields">
+      <div class="field">
+        <label for="eVacationDays">Semesterdagar per år för konsulten</label>
+        <div class="input-with-suffix"><input id="eVacationDays" type="number" min="0" max="366" step="1" value="25"><span class="input-suffix" aria-hidden="true">dagar</span></div>
+        <small>8 timmar dras av per semesterdag för konsulten.</small>
+      </div>
+      <div class="field">
+        <label for="eCalculatedHours">Konsultens fakturerbara timmar/år <button type="button" class="info-toggle" data-info-target="eAnnualHoursInfo" aria-expanded="false" aria-controls="eAnnualHoursInfo" aria-label="Visa och ändra heltidsmåttet före semester">i</button></label>
+        <div class="input-with-suffix" aria-live="polite">
+          <input id="eCalculatedHours" type="text" value="1 800" readonly aria-label="Konsultens fakturerbara timmar per år">
+          <span class="input-suffix" aria-hidden="true">timmar/år</span>
+        </div>
+        <small>Justeras efter konsultens semester och arbetstid.</small>
+        <div class="info-content" id="eAnnualHoursInfo" hidden>
+          <p style="margin:0 0 10px">Kalkylen drar först av 8 timmar per semesterdag från heltidsmåttet och multiplicerar sedan med konsultens arbetstidsprocent. Exempel: 2 000 timmar − (25 dagar × 8 timmar) = 1 800 timmar; vid 80 % blir det 1 440 timmar som bolaget kan fakturera kunden. 2 000 timmar är en schablon före semester, inte en kalenderberäkning. Justera måttet för årets arbetsschema, helgdagar, förväntad sjukfrånvaro och annan ej fakturerbar tid.</p>
+          <label for="eAnnualHours">Heltidsmått för konsulten före semester vid 100 % (timmar/år)</label>
+          <div class="input-with-suffix wide-suffix"><input id="eAnnualHours" type="number" min="0" max="3660" step="10" value="2000"><span class="input-suffix" aria-hidden="true">timmar/år</span></div>
+          <small>Sjuklön eller kostnad för vikarie beräknas inte separat.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Kalkylalternativ">
+    <button class="tab active" data-view="employee">Anställ konsult</button>
+    <button class="tab" data-view="subconsult">Anlita underkonsult</button>
+    <button class="tab" data-view="compare">Jämför</button>
+    <button class="tab" data-view="risk">Risker</button>
+  </nav>
+
+  <div id="employeeView" class="layout">
+    <section class="panel">
+      <h2>Anställ konsult</h2>
+      <h3 style="margin-top:20px">Bolagets kostnader för den anställda</h3>
+      <div class="three salary-fields">
+        <div class="field"><label for="eSalary">Bruttolön till den anställda per månad (kr)</label><div class="input-with-suffix"><input id="eSalary" type="number" min="0" step="1000" value="60000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="eTax">Preliminärt skatteavdrag från den anställdas lön (%)</label><div class="input-with-suffix"><input id="eTax" type="number" min="0" max="100" step="0.5" value="30"><span class="input-suffix" aria-hidden="true">%</span></div><small>Skatt som dras från den anställdas lön; inte en extra kostnad för bolaget.</small></div>
+        <div class="field"><label for="eVacationSupplementRate">Semestertillägg per semesterdag (% av månadslön)</label><div class="input-with-suffix"><input id="eVacationSupplementRate" type="number" min="0" max="5" step="0.01" value="0.43"><span class="input-suffix" aria-hidden="true">%</span></div><small>0,43 % enligt lag för månadsavlönade; dagarna antas betalda. Ändra vid kollektivavtal.</small></div>
+      </div>
+      <div class="two pension-fields">
+        <div class="field"><label for="ePensionPercent">Tjänstepension för den anställda (% av bruttolön)</label><div class="input-with-suffix"><input id="ePensionPercent" type="number" min="0" max="100" step="0.1" value="5"><span class="input-suffix" aria-hidden="true">%</span></div><div class="input-conversion"><span>Bolaget betalar cirka</span><strong id="ePensionMonthly">3 000 kr/mån</strong></div><small>Ange en genomsnittlig effektiv procentsats. Avtalströsklar och pension på semestertillägg beräknas inte separat.</small><small id="ePensionNote">Slå på eller av tjänstepension i resultattabellen.</small></div>
+        <div class="field"><label for="eInsurance">Försäkring för den anställda/mån (kr)</label><div class="input-with-suffix"><input id="eInsurance" type="number" min="0" step="100" value="900"><span class="input-suffix" aria-hidden="true">kr/mån</span></div><small>Exempelvis tjänste- och olycksfallsförsäkring som bolaget betalar.</small></div>
+      </div>
+      <div class="three equipment-costs">
+        <div class="field"><label for="eComputer">Dator för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eComputer" type="number" min="0" step="100" value="800"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="ePhone">Mobil och abonnemang för anställd/mån (kr)</label><div class="input-with-suffix"><input id="ePhone" type="number" min="0" step="100" value="500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="eOther">Övriga kostnader för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eOther" type="number" min="0" step="500" value="3000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+      </div>
+      <div class="divider"></div><h3>Antaganden</h3>
+      <div class="three assumption-fields">
+        <div class="field"><label for="eEmployer">Arbetsgivaravgift (%)</label><div class="input-with-suffix"><input id="eEmployer" type="number" min="0" max="100" step="0.01" value="31.42"><span class="input-suffix" aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="ePensionTax">Särskild löneskatt på pension (%)</label><div class="input-with-suffix"><input id="ePensionTax" type="number" min="0" max="100" step="0.01" value="24.26"><span class="input-suffix" aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="eCorporate">Bolagsskatt (%)</label><div class="input-with-suffix"><input id="eCorporate" type="number" min="0" max="100" step="0.1" value="20.6"><span class="input-suffix" aria-hidden="true">%</span></div></div>
+      </div>
+      <div class="actions"><button class="action secondary" id="eReset" type="button">Återställ</button><button class="action" id="print" type="button">Skriv ut / PDF</button></div>
+    </section>
+    <section class="panel" aria-live="polite">
+      <h2>Bolagets resultat när konsulten är anställd</h2>
+      <p class="note result-period">Belopp per år, exklusive moms.</p>
+      <div class="summary">
+        <div class="stat"><span>Bolagets fakturering till kund/år</span><strong id="eRevenue">–</strong></div>
+        <div class="stat"><span>Konsultens fakturerbara timmar/år</span><strong id="eBillable">–</strong></div>
+        <div class="stat"><span>Bolagets kostnad för anställd/år</span><strong id="eCost">–</strong></div>
+        <div class="stat" id="eProfitCard">
+          <span>Beräknad vinst efter bolagsskatt <button type="button" class="info-toggle" data-info-target="eAfterTaxInfo" aria-expanded="false" aria-controls="eAfterTaxInfo" aria-label="Visa skillnaden mellan vinst och utdelning">i</button></span>
+          <strong id="eAfterTax">–</strong>
+          <div class="info-content" id="eAfterTaxInfo" hidden>Detta är beräknad vinst efter bolagsskatt, inte en automatisk utdelning. Hur mycket som får delas ut beslutas av bolagsstämman och beror bland annat på fritt eget kapital, försiktighetsregeln och bolagets likviditet. Utdelningsutrymmet kan därför skilja sig från årets vinst.</div>
+        </div>
+      </div>
+      <div class="rows" id="eBreakdown"></div>
+      <div class="divider"></div>
+      <h3>Prissättningsnycklar</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><span>Lägsta kundpris per timme för break-even</span><strong id="eBreakEven">–</strong></div>
+        <div class="kpi">
+          <span><span class="kpi-label">Bolagets vinstmarginal före skatt</span><button type="button" class="info-toggle" data-info-target="eMarginInfo" aria-expanded="false" aria-controls="eMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
+          <strong id="eMargin">–</strong>
+          <div class="info-content" id="eMarginInfo" hidden>Bolagets vinst före bolagsskatt dividerad med bolagets fakturering till kund. Exempel: 200 000 kr i vinst och 1 000 000 kr i kundfakturering ger 20% marginal. Bolagsskatten är inte avdragen ännu.</div>
+        </div>
+        <div class="kpi">
+          <span><span class="kpi-label">Bolagets vinst efter skatt i procent</span><button type="button" class="info-toggle" data-info-target="eProfitShareInfo" aria-expanded="false" aria-controls="eProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
+          <strong id="eProfitShare">–</strong>
+          <div class="info-content" id="eProfitShareInfo" hidden>Bolagets vinst efter beräknad bolagsskatt dividerad med bolagets fakturering till kund.</div>
+        </div>
+        <div class="kpi"><span>Högsta månadslön till anställd före break-even</span><strong id="eMaxSalary">–</strong></div>
+      </div>
+      <h3 style="margin-top:20px">Så fördelas bolagets kundfakturering</h3>
+      <div class="bar" id="eDistribution"></div><div class="legend" id="eLegend"></div>
+    </section>
+  </div>
+
+  <div id="subView" class="layout hidden">
+    <section class="panel">
+      <h2>Anlita underkonsult</h2>
+      <div class="divider"></div><h3>Bolagets kostnader och arvode</h3>
+      <div class="two">
+        <div class="field"><label for="sSubRate">Arvode som bolaget betalar till underkonsulten (kr/tim, exkl. moms)</label><div class="input-with-suffix"><input id="sSubRate" type="number" min="0" step="25" value="650"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
+        <div class="field">
+          <label for="sSubVat">Moms på underkonsultens faktura (%) <button type="button" class="info-toggle" data-info-target="sSubVatInfo" aria-expanded="false" aria-controls="sSubVatInfo" aria-label="Visa förklaring av moms på underkonsultens faktura">i</button></label>
+          <div class="input-with-suffix"><input id="sSubVat" type="number" min="0" max="100" step="1" value="25"><span class="input-suffix" aria-hidden="true">%</span></div>
+          <div class="info-content" id="sSubVatInfo" hidden>Detta är momsen som underkonsulten lägger på sin faktura till bolaget. Den är normalt avdragsgill och redovisas separat; därför räknas den inte som en kostnad i bolagets resultat.</div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="sAdmin">Bolagets administration/mån (kr)</label><div class="input-with-suffix"><input id="sAdmin" type="number" min="0" step="100" value="1500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="sInsurance">Bolagets försäkring/övrigt/mån (kr)</label><div class="input-with-suffix"><input id="sInsurance" type="number" min="0" step="100" value="1000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="sCreditLoss">Bolagets kreditförlust/kostnad (%)</label><div class="input-with-suffix"><input id="sCreditLoss" type="number" min="0" max="100" step="0.5" value="1"><span class="input-suffix" aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="sCorporate">Bolagsskatt (%)</label><div class="input-with-suffix"><input id="sCorporate" type="number" min="0" max="100" step="0.1" value="20.6"><span class="input-suffix" aria-hidden="true">%</span></div></div>
+      </div>
+      <div class="actions"><button class="action secondary" id="sReset" type="button">Återställ</button><button class="action" id="print2" type="button">Skriv ut / PDF</button></div>
+    </section>
+    <section class="panel" aria-live="polite">
+      <h2>Bolagets resultat när konsulten är underkonsult</h2>
+      <p class="note result-period result-hours">Belopp per år, exklusive moms. Underkonsultens fakturerbara timmar/år: <strong id="sBillable">–</strong>.</p>
+      <div class="summary">
+        <div class="stat"><span>Bolagets fakturering till kund/år</span><strong id="sRevenue">–</strong></div>
+        <div class="stat"><span>Bolagets kostnad för underkonsult/år</span><strong id="sSubCost">–</strong></div>
+        <div class="stat"><span>Bolagets vinst före bolagsskatt/år</span><strong id="sProfit">–</strong></div>
+        <div class="stat" id="sProfitCard">
+          <span>Beräknad vinst efter bolagsskatt <button type="button" class="info-toggle" data-info-target="sAfterTaxInfo" aria-expanded="false" aria-controls="sAfterTaxInfo" aria-label="Visa skillnaden mellan vinst och utdelning">i</button></span>
+          <strong id="sAfterTax">–</strong>
+          <div class="info-content" id="sAfterTaxInfo" hidden>Detta är beräknad vinst efter bolagsskatt, inte en automatisk utdelning. Hur mycket som får delas ut beslutas av bolagsstämman och beror bland annat på fritt eget kapital, försiktighetsregeln och bolagets likviditet. Utdelningsutrymmet kan därför skilja sig från årets vinst.</div>
+        </div>
+      </div>
+      <div class="rows" id="sBreakdown"></div>
+      <div class="divider"></div>
+      <h3>Prissättningsnycklar</h3>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span><span class="kpi-label">Bolagets påslag på underkonsultarvodet</span><button type="button" class="info-toggle" data-info-target="sMarkupInfo" aria-expanded="false" aria-controls="sMarkupInfo" aria-label="Visa förklaring av bolagets påslag">i</button></span>
+          <strong id="sMarkup">–</strong>
+          <div class="info-content" id="sMarkupInfo" hidden>Bolagets påslag på underkonsultens arvode: (kundens timpris / underkonsultens timpris − 1) × 100. Påslaget är inte samma sak som bolagets bruttomarginal.</div>
+        </div>
+        <div class="kpi">
+          <span><span class="kpi-label">Bolagets vinstmarginal före skatt</span><button type="button" class="info-toggle" data-info-target="sMarginInfo" aria-expanded="false" aria-controls="sMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
+          <strong id="sMargin">–</strong>
+          <div class="info-content" id="sMarginInfo" hidden>Bolagets vinst före bolagsskatt dividerad med bolagets fakturering till kund. Underkonsultarvodet, kreditförluster och bolagets löpande kostnader är avdragna.</div>
+        </div>
+        <div class="kpi">
+          <span><span class="kpi-label">Lägsta kundpris per timme för break-even</span><button type="button" class="info-toggle" data-info-target="sBreakEvenInfo" aria-expanded="false" aria-controls="sBreakEvenInfo" aria-label="Visa förklaring av break-even">i</button></span>
+          <strong id="sBreakEven">–</strong>
+          <div class="info-content" id="sBreakEvenInfo" hidden>Kundpriset per timme där bolagets intäkter täcker underkonsultens arvode, bolagets löpande kostnader och beräknad kreditförlust. Avdragsgill moms räknas inte som bolagets kostnad.</div>
+        </div>
+        <div class="kpi">
+          <span><span class="kpi-label">Kundpris per timme för valt vinstmål</span><button type="button" class="info-toggle" data-info-target="sTargetRateInfo" aria-expanded="false" aria-controls="sTargetRateInfo" aria-label="Visa förklaring av kundpris för vinstmålet">i</button></span>
+          <strong id="sTargetRate">–</strong>
+          <div class="info-content" id="sTargetRateInfo" hidden>Visar vilket kundpris bolaget behöver fakturera för att nå vinstmålet som ställs in i Jämför-vyn. Beräkningen tar hänsyn till bolagets kostnader, kreditförlust, bolagsskatt och om målet gäller före eller efter skatt.</div>
+        </div>
+        <div class="kpi">
+          <span><span class="kpi-label">Bolagets vinst efter skatt i procent</span><button type="button" class="info-toggle" data-info-target="sProfitShareInfo" aria-expanded="false" aria-controls="sProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
+          <strong id="sProfitShare">–</strong>
+          <div class="info-content" id="sProfitShareInfo" hidden>Bolagets vinst efter beräknad bolagsskatt dividerad med bolagets fakturering till kund.</div>
+        </div>
+      </div>
+      <h3 style="margin-top:20px">Så fördelas bolagets kundfakturering</h3>
+      <div class="bar" id="sDistribution"></div><div class="legend" id="sLegend"></div>
+    </section>
+  </div>
+
+  <div id="compareView" class="panel hidden">
+    <h2>Jämför bolagets två alternativ
+      <button type="button" class="info-toggle" data-info-target="compareInfo" aria-expanded="false" aria-controls="compareInfo" aria-label="Visa förklaring av jämförelsen">i</button>
+    </h2>
+    <div class="info-content" id="compareInfo" hidden>Jämför bolagets kostnader och resultat när bolaget anställer konsulten respektive anlitar konsulten som underkonsult. Positiv skillnad betyder att värdet i underkonsultalternativet är högre. Timmar visas per år, procentrader i procentenheter och belopp i kronor per år. Målkalkylen visar vilket kundpris och vilken ersättning som krävs för det valda vinstmålet.</div>
+    <section class="comparison-overview" aria-labelledby="comparisonOverviewTitle">
+      <h3 id="comparisonOverviewTitle">Ekonomi och risk i dina val</h3>
+      <div class="target-controls">
+        <h4>Planera mot ett vinstmål</h4>
+        <div class="two target-control-fields">
+          <div class="field">
+            <label for="targetPercent">Önskad vinst som andel av kundfaktureringen</label>
+            <div class="input-with-suffix"><input id="targetPercent" type="number" min="0" max="99.9" step="0.5" value="10"><span class="input-suffix" aria-hidden="true">%</span></div>
+          </div>
+          <div class="field">
+            <label for="targetBasis">Målet gäller</label>
+            <select id="targetBasis"><option value="after" selected>Efter bolagsskatt</option><option value="before">Före bolagsskatt</option></select>
+          </div>
+        </div>
+        <p class="note" id="targetExplanation">Välj om vinsten ska vara kvar i bolaget efter skatt eller räknas före bolagsskatt. Målet används för båda uppläggen.</p>
+        <p class="note">Startvärdet 10 % är ett exempel, inte ett lagkrav. Timpriser och underkonsultarvoden visas exklusive moms.</p>
+        <p class="goal-summary" id="goalSummary" role="status">Måluppfyllelsen visas utifrån dina aktuella värden.</p>
+      </div>
+      <p class="compare-insight" id="compareInsight" role="status">Uppdateras automatiskt utifrån dina antaganden.</p>
+      <div class="compare-cards">
+        <article class="compare-card">
+          <h4>Bolaget anställer</h4>
+          <div class="compare-card-metric"><span>Beräknad vinst efter bolagsskatt/år</span><strong id="eCompareProfit">–</strong></div>
+          <div class="compare-card-row"><span>Jämfört med underkonsult</span><strong id="eCompareProfitStatus" class="compare-status">–</strong></div>
+          <div class="compare-goal-completion">
+            <div class="compare-card-row"><span id="eGoalLabel">Målstatus</span><strong id="eGoalStatus" class="compare-status">–</strong></div>
+            <small class="compare-card-detail" id="eGoalDetail"></small>
+          </div>
+          <div class="compare-goal-metric"><span>Minsta timpris att fakturera kunden (med nuvarande bruttolön)</span><strong id="eTargetRate">–</strong><small id="eTargetRateNote"></small></div>
+          <div class="compare-goal-metric"><span>Högsta bruttolön/mån vid aktuellt kundpris</span><strong id="eTargetSalary">–</strong><small id="eTargetSalaryNote"></small></div>
+          <div class="compare-card-row"><span>Risknivå i valt test</span><strong id="eCompareRisk" class="risk-badge">–</strong></div>
+          <div class="compare-card-row"><span>Risk jämfört med alternativet</span><strong id="eCompareRiskStatus" class="compare-status">–</strong></div>
+          <small id="eCompareRiskTest"></small>
+        </article>
+        <article class="compare-card">
+          <h4>Bolaget anlitar underkonsult</h4>
+          <div class="compare-card-metric"><span>Beräknad vinst efter bolagsskatt/år</span><strong id="sCompareProfit">–</strong></div>
+          <div class="compare-card-row"><span>Jämfört med anställning</span><strong id="sCompareProfitStatus" class="compare-status">–</strong></div>
+          <div class="compare-goal-completion">
+            <div class="compare-card-row"><span id="sGoalLabel">Målstatus</span><strong id="sGoalStatus" class="compare-status">–</strong></div>
+            <small class="compare-card-detail" id="sGoalDetail"></small>
+          </div>
+          <div class="compare-goal-metric"><span>Minsta timpris att fakturera kunden (med nuvarande underkonsultarvode)</span><strong id="sTargetRateGoal">–</strong><small id="sTargetRateGoalNote"></small></div>
+          <div class="compare-goal-metric"><span>Högsta underkonsultarvode/tim (exkl. moms) vid aktuellt kundpris</span><strong id="sTargetSubRate">–</strong><small id="sTargetSubRateNote"></small></div>
+          <div class="compare-card-row"><span>Risknivå i valt test</span><strong id="sCompareRisk" class="risk-badge">–</strong></div>
+          <div class="compare-card-row"><span>Risk jämfört med alternativet</span><strong id="sCompareRiskStatus" class="compare-status">–</strong></div>
+          <small id="sCompareRiskTest"></small>
+        </article>
+      </div>
+      <p class="compare-risk-note">Risknivån bygger på testperioderna i Risker-vyn. Den visar kostnadens storlek jämfört med kundfaktureringen – inte sannolikheten att något händer.</p>
+      <button type="button" class="compare-risk-link" id="compareRiskLink">Visa riskdetaljer i Risker-vyn</button>
+    </section>
+    <div class="compare">
+      <table>
+        <thead><tr><th>Mått</th><th>Bolaget anställer</th><th>Bolaget anlitar underkonsult</th><th>Skillnad</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="riskView" class="panel hidden">
+    <h2>Risker för bolaget</h2>
+    <p class="note">Här kan du testa vilka kostnader bolaget har kvar om kunduppdraget tar slut.</p>
+    <p class="note result-hours" id="riskHoursContext">Riskberäkningen använder årets planerade fakturerbara timmar.</p>
+    <div class="risk-summary" id="riskSummary">Ändra antagandena nedan för att se kostnaderna i respektive test.</div>
+    <div class="risk-caveat"><strong>Så fungerar färgerna:</strong> Nivån räknas ut från kostnaden i testet jämfört med bolagets planerade kundfakturering. Under 1% = obetydlig (grön), 1% till under 3% = liten (gul), 3% till under 7% = hög (orange), 7% eller mer = extrem (röd). Färgen visar hur stor kostnaden blir om scenariot inträffar – inte hur troligt det är.</div>
+    <div class="risk-layout">
+      <section class="risk-card">
+        <h3>Bolaget anställer konsulten</h3>
+        <div class="field">
+          <label for="rIdleMonths">Månader då den anställda konsulten saknar uppdrag</label>
+          <div class="input-with-suffix"><input id="rIdleMonths" type="number" min="0" max="24" step="1" value="3"><span class="input-suffix" aria-hidden="true">mån</span></div>
+          <small>Stresscenario: bolaget fortsätter betala den anställdas lön och personalkostnader utan kundintäkt.</small>
+        </div>
+        <div class="risk-score">
+          <div class="risk-badge" id="eRiskBadge">–</div>
+          <div class="note">Testkostnad jämfört med bolagets kundfakturering</div>
+        </div>
+        <div class="risk-scale" id="eRiskScale" aria-label="Risknivå från obetydlig till extrem"><span>Obetydlig</span><span>Liten</span><span>Hög</span><span>Extrem</span></div>
+        <div class="risk-detail" id="eRiskDetail">–</div>
+        <div class="risk-bar" id="eRiskBar"><i></i></div>
+        <div class="risk-metrics">
+          <div class="risk-metric"><span>Bolagets kostnad för den anställda</span><strong id="eIdleCost">–</strong></div>
+          <div class="risk-metric"><span>Kundintäkt som kan utebli</span><strong id="eIdleRevenue">–</strong></div>
+          <div class="risk-metric"><span>Bolagets personalkostnad/mån</span><strong id="eMonthlyCommitment">–</strong></div>
+          <div class="risk-metric"><span>Kostnad jämfört med bolagets kundfakturering</span><strong id="eRiskShare">–</strong></div>
+        </div>
+        <ul class="risk-list">
+          <li><strong>Den anställda saknar uppdrag:</strong> bolagets lön, arbetsgivaravgifter, pension och övriga personalkostnader kvarstår. <span class="risk-tag">Hög ekonomisk</span></li>
+          <li><strong>Sjukfrånvaro:</strong> arbetsgivaren betalar normalt sjuklön under sjuklöneperiodens första 14 kalenderdagar; sjukfrånvaro kan samtidigt minska debiteringen. <span class="risk-tag medium">Medel–hög</span></li>
+          <li><strong>Den anställdas semester:</strong> semesterdagarna minskar fakturerbara timmar och valt semestertillägg räknas som lönekostnad. Rörliga lönedelar och andra kollektivavtalsregler ingår inte. <span class="risk-tag medium">Delvis inräknad</span></li>
+          <li><strong>Kund avslutar uppdraget:</strong> kundavtalets slut avslutar inte automatiskt anställningen. Lön och uppsägningstid kan fortsätta gälla. <span class="risk-tag">Hög ekonomisk/juridisk</span></li>
+          <li><strong>Medarbetaren slutar:</strong> risk för rekryteringskostnad, kunskapsöverföring och intäktsbortfall under ersättning. Inte beloppsatt här. <span class="risk-tag medium">Medel operativ</span></li>
+        </ul>
+      </section>
+      <section class="risk-card">
+        <h3>Bolaget anlitar underkonsult</h3>
+        <div class="field">
+          <label for="sRiskNoticeMonths">Uppsägningstid i bolagets avtal med underkonsult (månader)</label>
+          <div class="input-with-suffix"><input id="sRiskNoticeMonths" type="number" min="0" max="24" step="0.5" value="1"><span class="input-suffix" aria-hidden="true">mån</span></div>
+          <small>Kontrollera avtalet. Det finns ingen automatisk standardperiod som denna kalkyl kan anta.</small>
+        </div>
+        <div class="risk-score">
+          <div class="risk-badge" id="sRiskBadge">–</div>
+          <div class="note">Testkostnad jämfört med bolagets kundfakturering</div>
+        </div>
+        <div class="risk-scale" id="sRiskScale" aria-label="Risknivå från obetydlig till extrem"><span>Obetydlig</span><span>Liten</span><span>Hög</span><span>Extrem</span></div>
+        <div class="risk-detail" id="sRiskDetail">–</div>
+        <div class="risk-bar" id="sRiskBar"><i></i></div>
+        <div class="risk-metrics">
+          <div class="risk-metric"><span>Bolagets arvode till underkonsult under uppsägningstiden</span><strong id="sNoticeCost">–</strong></div>
+          <div class="risk-metric"><span>Bolagets betalning inklusive moms</span><strong id="sNoticeCash">–</strong></div>
+          <div class="risk-metric"><span>Beräknad kundförlust för bolaget/år</span><strong id="sCreditExposure">–</strong></div>
+          <div class="risk-metric"><span>Arvode jämfört med bolagets kundfakturering</span><strong id="sRiskShare">–</strong></div>
+        </div>
+        <ul class="risk-list">
+          <li><strong>Uppdrag upphör:</strong> kostnaden beror på uppsägnings-, avbeställnings- och ersättningsvillkor i avtalet. <span class="risk-tag medium">Avtalsberoende</span></li>
+          <li><strong>Sen kundbetalning eller kundförlust:</strong> ditt bolag kan behöva betala underkonsulten innan kunden betalar. Kreditförlusten nedan använder procentsatsen i underkonsultvyn. <span class="risk-tag medium">Likviditet/kredit</span></li>
+          <li><strong>Leverans eller frånvaro:</strong> en fristående underkonsult kan ge lägre löpande kostnad mellan uppdrag, men tillgänglighet, ersättare, kvalitet och kundgodkännande behöver säkras i avtalet. <span class="risk-tag medium">Operativ</span></li>
+          <li><strong>Ansvar och försäkring:</strong> kontrollera ansvarstak, sekretess, immaterialrätt, informationssäkerhet och att försäkringsskydd passar kundåtagandet. <span class="risk-tag medium">Avtalsberoende</span></li>
+          <li><strong>F-skatt och arbetssätt:</strong> fakturaform eller F-skatt ersätter inte en korrekt bedömning av den faktiska relationen. Kontrollera upplägg och ansvar med redovisnings-/juridisk rådgivare. <span class="risk-tag medium">Juridisk</span></li>
+        </ul>
+      </section>
+    </div>
+    <div class="risk-sources">
+      <h3 class="source-heading">Källor och viktiga regler</h3>
+      <div class="source-list">
+        <a href="https://www.forsakringskassan.se/arbetsgivare/sjukdom-och-skada/sjuklon" target="_blank" rel="noopener noreferrer">Försäkringskassan – sjuklön för arbetsgivare</a>
+        <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/" target="_blank" rel="noopener noreferrer">Riksdagen – semesterlagen</a>
+        <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198280-om-anstallningsskydd_sfs-1982-80/" target="_blank" rel="noopener noreferrer">Riksdagen – lagen om anställningsskydd</a>
+        <a href="https://www.skatteverket.se/foretag" target="_blank" rel="noopener noreferrer">Skatteverket – företagsinformation</a>
+      </div>
+      <p class="note" style="margin-top:12px">Detta är en förenklad planeringsmodell, inte juridisk rådgivning. Kollektivavtal, anställningsform och individuella avtal kan ändra skyldigheter och kostnader.</p>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="faqTitle" style="margin-top:22px">
+    <h2 id="faqTitle">Vanliga frågor om konsultkalkylatorn</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Vad är syftet med konsultkalkylatorn?</summary>
+        <p>Syftet är att hjälpa dig som äger eller börjar växa ett aktiebolag att snabbt räkna på kostnaden för att anställa en konsult eller anlita en underkonsult. Verktyget jämför lön, personalkostnader, kundintäkter, vinst och risk utifrån dina egna siffror.</p>
+      </details>
+      <details>
+        <summary>Hur räknar jag ut kostnaden för en anställd konsult?</summary>
+        <p>Kalkylatorn räknar den totala årskostnaden från bruttolön, semestertillägg, arbetsgivaravgift, pension, särskild pensionsskatt samt försäkring, utrustning och övriga personalkostnader.</p>
+      </details>
+      <details>
+        <summary>Vad kostar det att anlita en underkonsult?</summary>
+        <p>Kalkylatorn jämför underkonsultens timarvode exklusive moms med bolagets administration, försäkring, kreditförlust och önskat resultat.</p>
+      </details>
+      <details>
+        <summary>När är det billigare att anställa än att anlita underkonsult?</summary>
+        <p>Det beror på konsultens fakturerbara timmar, timpris, lön, underkonsultarvode och bolagets fasta kostnader. Jämförvyn visar break-even och mått som krävs för samma vinstnivå.</p>
+      </details>
+      <details>
+        <summary>Kan kalkylatorn användas av ett aktiebolag?</summary>
+        <p>Ja. Kalkylatorn är utformad för ett svenskt aktiebolag och kan jämföra kostnader, bolagsskatt, kundpris och vinst efter skatt för de två uppläggen.</p>
+      </details>
+      <details>
+        <summary>Kan resultatet användas som skatte- eller juridisk rådgivning?</summary>
+        <p>Nej. Resultatet är en förenklad planeringskalkyl. Kontrollera antaganden och gällande regler hos Skatteverket, försäkringsgivare, redovisningskonsult eller jurist.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="update-panel" aria-labelledby="updateTitle">
+    <div class="update-row">
+      <div>
+        <h2 id="updateTitle" style="margin-bottom:5px;font-size:17px">Hämta uppdaterade värden</h2>
+      </div>
+      <div class="update-action">
+        <button class="action" id="fetchRates" type="button">Hämta senaste siffrorna</button>
+        <p class="rate-feedback" id="fetchRatesFeedback" aria-hidden="true" hidden></p>
+      </div>
+    </div>
+    <h3 class="source-heading" style="margin-top:14px;margin-bottom:5px">Källor</h3>
+    <div class="source-list">
+      <a href="https://www.skatteverket.se/foretag/arbetsgivare" target="_blank" rel="noopener noreferrer">Skatteverket – arbetsgivare</a>
+      <a href="https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/aktiebolag.4.5c13cb6b1198121ee8580002546.html" target="_blank" rel="noopener noreferrer">Skatteverket – aktiebolag och bolagsskatt</a>
+      <a id="pbbSourceLink" href="https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2027/" target="_blank" rel="noopener noreferrer">SCB – Prisbasbeloppet för år 2027</a>
+      <a href="https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/arbetsgivaravgifter.4.233f91f71260075abe8800020817.html" target="_blank" rel="noopener noreferrer">Skatteverket – arbetsgivaravgifter</a>
+    </div>
+  </section>
+
+  <footer class="note" style="margin-top:22px"><strong>Viktigt:</strong> Planeringskalkyl, inte skatte- eller redovisningsrådgivning. Förenklad beräkning av löneskatt, inkomstskatt, pensionsregler, sjukfrånvaro, ledighet och moms. Kontrollera arbetsgivaravgift, bolagsskatt, pensionsåtagande och försäkringar hos Skatteverket, ansvarig försäkringsgivare och redovisningskonsult. Prisbasbeloppet hämtas från SCB när du väljer uppdateringsknappen. Alla belopp exklusive moms där inget annat anges.</footer>
+  <div class="signature" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)">En kalkylator från <a href="https://www.qualion.se" target="_blank" rel="noopener noreferrer">Qualion Consulting AB</a>.</div>
+</main>
+<script src="shared-calculator.js"></script>
+<script>
+'use strict';
+const money=n=>new Intl.NumberFormat('sv-SE',{style:'currency',currency:'SEK',maximumFractionDigits:0}).format(n||0);
+const hourlyMoney=n=>new Intl.NumberFormat('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' kr';
+const num=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format(n||0);
+const rate=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:2}).format(n)+'%';
+const priceBaseSourceUrls={
+  2026:'https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2026/',
+  2027:'https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2027/'
+};
+const priceBaseOverviewUrl='https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/';
+function updatePriceBaseSourceLink(year){
+ const link=document.getElementById('pbbSourceLink');
+ const url=priceBaseSourceUrls[year];
+ link.href=url||priceBaseOverviewUrl;
+ link.textContent=url?`SCB – Prisbasbeloppet för år ${year}`:'SCB – Prisbasbelopp och KPI';
+}
+updatePriceBaseSourceLink(Number(document.getElementById('pbbYear').textContent));
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const pct=id=>Math.min(100,val(id))/100;
+const ids=[...['eRate','eAnnualHours','eVacationDays','eWorkPercent','eSalary','eTax','eVacationSupplementRate','ePensionPercent','eInsurance','eComputer','ePhone','eOther','eEmployer','ePensionTax','eCorporate'],...['sSubRate','sSubVat','sAdmin','sInsurance','sCreditLoss','sCorporate','targetPercent']];
+const defaults=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value]));
+const defaultPensionEnabled=true;
+const defaultTargetBasis=document.getElementById('targetBasis').value;
+let pensionEnabled=defaultPensionEnabled;
+
+function calculatedHours(){return Math.max(0,val('eAnnualHours')-val('eVacationDays')*8)*pct('eWorkPercent')}
+function employee(){
+  const billable=calculatedHours();
+  const revenue=val('eRate')*billable;
+  const salary=val('eSalary')*12;
+  const vacationSupplement=val('eSalary')*val('eVacationDays')*pct('eVacationSupplementRate');
+  const employer=(salary+vacationSupplement)*pct('eEmployer');
+  const pensionMonthly=pensionEnabled?val('eSalary')*pct('ePensionPercent'):0;
+  const pension=pensionMonthly*12, pensionTax=pension*pct('ePensionTax');
+  const benefit=(val('eInsurance')+val('eComputer')+val('ePhone')+val('eOther'))*12;
+  const cost=salary+vacationSupplement+employer+pension+pensionTax+benefit;
+  const profit=revenue-cost, tax=Math.max(0,profit)*pct('eCorporate'), afterTax=profit-tax;
+  const vacationSupplementFactor=val('eVacationDays')*pct('eVacationSupplementRate');
+  const salaryCostFactor=(12+vacationSupplementFactor)*(1+pct('eEmployer'))
+    +12*(pensionEnabled?pct('ePensionPercent'):0)*(1+pct('ePensionTax'));
+  const maxMonthly=Math.max(0,(revenue-benefit)/salaryCostFactor);
+  const breakEven=billable>0?cost/billable:Infinity;
+  const margin=revenue>0?(profit/revenue)*100:0, profitShare=revenue>0?(afterTax/revenue)*100:0;
+  return {billable,revenue,cost,profit,tax,afterTax,maxMonthly,breakEven,margin,profitShare,salary,vacationSupplement,employer,pensionMonthly,pension,pensionTax,benefit};
+}
+function subconsult(){
+  const billable=calculatedHours();
+  const revenue=val('eRate')*billable;
+  const subCost=val('sSubRate')*billable;
+  const inputVat=subCost*pct('sSubVat');
+  const companyOther=(val('sAdmin')+val('sInsurance'))*12;
+  const creditLossRate=pct('sCreditLoss');
+  const creditLoss=revenue*creditLossRate;
+  const cost=subCost+companyOther+creditLoss;
+  const profit=revenue-cost, tax=Math.max(0,profit)*pct('sCorporate'), afterTax=profit-tax;
+  const markup=val('sSubRate')>0?(val('eRate')/val('sSubRate')-1)*100:0;
+  const breakEven=billable>0&&creditLossRate<1
+    ?(subCost+companyOther)/(billable*(1-creditLossRate)):Infinity;
+  const margin=revenue>0?(profit/revenue)*100:0;
+  const profitShare=revenue>0?(afterTax/revenue)*100:0;
+  return {billable,revenue,subCost,inputVat,companyOther,creditLoss,cost,profit,tax,afterTax,markup,margin,breakEven,profitShare};
+}
+function targetRequirements(e,s){
+  const target=pct('targetPercent');
+  const afterTax=document.getElementById('targetBasis').value==='after';
+  const beforeTaxMargin=corporateRate=>{
+    const tax=pct(corporateRate);
+    let margin=target;
+    if(afterTax&&tax<1)margin=target/(1-tax);
+    if(afterTax&&tax>=1&&target>0)return null;
+    return Number.isFinite(margin)&&margin<1?margin:null;
+  };
+  const employeeMargin=beforeTaxMargin('eCorporate');
+  const subcontractMargin=beforeTaxMargin('sCorporate');
+  const employeeTargetRate=employeeMargin!==null&&e.billable>0
+    ?e.cost/(e.billable*(1-employeeMargin)):null;
+  const subcontractDenominator=s.billable>0&&subcontractMargin!==null
+    ?s.billable*(1-pct('sCreditLoss')-subcontractMargin):0;
+  const subcontractTargetRate=subcontractDenominator>0
+    ?(s.subCost+s.companyOther)/subcontractDenominator:null;
+  const employeeSalaryBudget=e.revenue*(1-(employeeMargin===null?1:employeeMargin))-e.benefit;
+  const vacationSupplementFactor=val('eVacationDays')*pct('eVacationSupplementRate');
+  const employeeSalaryFactor=(12+vacationSupplementFactor)*(1+pct('eEmployer'))
+    +12*(pensionEnabled?pct('ePensionPercent'):0)*(1+pct('ePensionTax'));
+  const employeeMaxSalary=employeeMargin!==null&&e.billable>0&&e.revenue>0&&employeeSalaryBudget>=0
+    ?employeeSalaryBudget/employeeSalaryFactor:null;
+  const subcontractRateBudget=s.revenue*(1-pct('sCreditLoss')-(subcontractMargin===null?1:subcontractMargin))-s.companyOther;
+  const subcontractMaxRate=subcontractMargin!==null&&s.billable>0&&s.revenue>0&&subcontractRateBudget>=0
+    ?subcontractRateBudget/s.billable:null;
+  return {
+    employeeMargin,
+    subcontractMargin,
+    employeeSalaryBudget,
+    subcontractRateBudget,
+    employeeTargetRate:Number.isFinite(employeeTargetRate)?employeeTargetRate:null,
+    subcontractTargetRate:Number.isFinite(subcontractTargetRate)?subcontractTargetRate:null,
+    employeeMaxSalary:Number.isFinite(employeeMaxSalary)?employeeMaxSalary:null,
+    subcontractMaxRate:Number.isFinite(subcontractMaxRate)?subcontractMaxRate:null
+  };
+}
+function row(name,value,strong=false){return `<div class="line${strong?' total':''}"><span>${name}</span><strong>${money(value)}</strong></div>`}
+function pensionRow(value){
+  return `<div class="line"><span class="pension-row"><span>Tjänstepension för anställd</span><label class="pension-switch"><input id="ePensionToggle" type="checkbox" role="switch" aria-label="Ta med den anställdas tjänstepension i bolagets kalkyl" ${pensionEnabled?'checked':''}><span class="pension-switch-track" aria-hidden="true"></span><span class="pension-switch-state">${pensionEnabled?'På':'Av'}</span></label></span><strong>${money(value)}</strong></div>`;
+}
+function renderEmployee(){
+  const d=employee();
+  document.getElementById('eCalculatedHours').value=num(d.billable);
+  document.getElementById('ePensionMonthly').textContent=money(d.pensionMonthly)+'/mån';
+  document.getElementById('ePensionNote').textContent=pensionEnabled?'Slå på eller av tjänstepension i resultattabellen.':'Tjänstepensionen är avstängd och räknas inte som kostnad.';
+  document.getElementById('eRevenue').textContent=money(d.revenue);
+  document.getElementById('eBillable').textContent=num(d.billable)+' h';
+  document.getElementById('eCost').textContent=money(d.cost);
+  document.getElementById('eAfterTax').textContent=money(d.afterTax);
+  document.getElementById('eProfitCard').className='stat '+(d.afterTax>=0?'positive':'negative');
+  document.getElementById('eBreakdown').innerHTML=row('Bruttolön till anställd',d.salary)+row('Semestertillägg',d.vacationSupplement)+row('Arbetsgivaravgift på lön och semestertillägg',d.employer)+pensionRow(d.pension)+row('Särskild löneskatt på pension',d.pensionTax)+row('Försäkring, utrustning och övrigt för anställd',d.benefit)+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
+  document.getElementById('eBreakEven').textContent=Number.isFinite(d.breakEven)?hourlyMoney(d.breakEven)+' /h':'–';
+  document.getElementById('eMargin').textContent=num(d.margin)+'%';
+  document.getElementById('eProfitShare').textContent=num(d.profitShare)+'%';
+  document.getElementById('eMaxSalary').textContent=money(d.maxMonthly)+' /mån';
+  const items=[['Lön till anställd',d.salary],['Semestertillägg',d.vacationSupplement],['Arbetsgivaravgift',d.employer],['Pension och pensionsskatt',d.pension+d.pensionTax],['Förmåner och övrigt för anställd',d.benefit],['Bolagsskatt',d.tax],['Vinst kvar i bolaget',Math.max(0,d.afterTax)]];
+  draw('eDistribution','eLegend',d.revenue,items);
+}
+function renderSub(){
+  const d=subconsult();
+  const targets=targetRequirements(employee(),d);
+  document.getElementById('sBillable').textContent=num(d.billable)+' h';
+  document.getElementById('sRevenue').textContent=money(d.revenue);
+  document.getElementById('sSubCost').textContent=money(d.subCost);
+  document.getElementById('sProfit').textContent=money(d.profit);
+  document.getElementById('sAfterTax').textContent=money(d.afterTax);
+  document.getElementById('sProfitCard').className='stat '+(d.afterTax>=0?'positive':'negative');
+  document.getElementById('sBreakdown').innerHTML=row('Arvode till underkonsult exkl. moms',d.subCost)+row('Bolagets administration och försäkring',d.companyOther)+row('Beräknad kreditförlust för bolaget',d.creditLoss)+`<div class="line"><span>Moms på underkonsultens faktura (normalt avdragsgill; ej kostnad)</span><strong>${money(d.inputVat)}</strong></div>`+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
+  document.getElementById('sMarkup').textContent=num(d.markup)+'%';
+  document.getElementById('sMargin').textContent=num(d.margin)+'%';
+  document.getElementById('sBreakEven').textContent=Number.isFinite(d.breakEven)?hourlyMoney(d.breakEven)+' /h':'–';
+  document.getElementById('sTargetRate').textContent=targets.subcontractTargetRate===null?'–':money(targets.subcontractTargetRate)+' /h';
+  document.getElementById('sProfitShare').textContent=num(d.profitShare)+'%';
+  const items=[['Arvode till underkonsult',d.subCost],['Bolagets administration och försäkring',d.companyOther],['Kreditförlust för bolaget',d.creditLoss],['Bolagsskatt',d.tax],['Vinst kvar i bolaget',Math.max(0,d.afterTax)]];
+  draw('sDistribution','sLegend',d.revenue,items);
+}
+function draw(barId,legendId,revenue,items){
+  const colors=['#007080','#48a5a0','#f59e0b','#a78bfa'];
+  document.getElementById(barId).innerHTML=revenue>0?items.map((it,i)=>{
+    const share=revenue>0?Math.max(0,it[1])/revenue*100:0;
+    const color=it[0].includes('Vinst kvar i bolaget')?'#16a34a':it[0].includes('Bolagsskatt')?'#94a3b8':colors[i%colors.length];
+    return `<div title="${it[0]}: ${num(share)}%" aria-label="${it[0]}: ${num(share)}%" style="width:${share}%;background:${color}"></div>`;
+  }).join(''):'';
+  document.getElementById(legendId).innerHTML=items.map((it,i)=>{
+    const share=revenue>0?Math.max(0,it[1])/revenue*100:0;
+    const color=it[0].includes('Vinst kvar i bolaget')?'#16a34a':it[0].includes('Bolagsskatt')?'#94a3b8':colors[i%colors.length];
+    return `<span class="distribution-label" title="${it[0]}: ${num(share)}%"><i style="background:${color}"></i>${it[0]} <strong>${num(share)}%</strong></span>`;
+  }).join('');
+}
+function renderCompare(){
+  const e=employee(),s=subconsult();
+  const targets=targetRequirements(e,s);
+  const rows=[
+    ['Konsultens fakturerbara timmar/år',e.billable,s.billable,s.billable-e.billable],
+    ['Bolagets fakturering till kund/år',e.revenue,s.revenue,s.revenue-e.revenue],
+    ['Bolagets kostnad: anställd / underkonsult (exkl. avdragsgill moms)',e.cost,s.cost,s.cost-e.cost],
+    ['Bolagets vinst före bolagsskatt',e.profit,s.profit,s.profit-e.profit],
+    ['Bolagets vinstmarginal före skatt',e.margin,s.margin,s.margin-e.margin],
+    ['Beräknad vinst efter bolagsskatt',e.afterTax,s.afterTax,s.afterTax-e.afterTax],
+    ['Bolagets vinst efter skatt som andel av kundfakturering',e.profitShare,s.profitShare,s.profitShare-e.profitShare],
+    ['Lägsta kundtimpris för break-even',e.breakEven,s.breakEven,s.breakEven-e.breakEven]
+  ];
+  const format=(name,value)=>{
+    if(name.includes('timmar'))return num(value)+' h';
+    if(name.includes('andel')||name.includes('marginal'))return num(value)+'%';
+    if(name.includes('timpris'))return hourlyMoney(value)+' /h';
+    return money(value);
+  };
+  const formatDifference=(name,value)=>{
+    if(name.includes('timmar'))return (value>=0?'+':'')+num(value)+' h';
+    if(name.includes('andel')||name.includes('marginal'))return (value>=0?'+':'')+num(value)+' %-enheter';
+    if(name.includes('timpris'))return (value>=0?'+':'')+hourlyMoney(value)+' /h';
+    return (value>=0?'+':'')+money(value);
+  };
+  document.getElementById('comparison').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${format(r[0],r[1])}</td><td>${format(r[0],r[2])}</td><td>${formatDifference(r[0],r[3])}</td></tr>`).join('');
+  const risks=scenarioRisk(e,s);
+  const profitDifference=e.afterTax-s.afterTax;
+  const profitStatus=(difference)=>Math.abs(difference)<0.5
+    ?{text:'≈ Ungefär samma vinst',tone:'same'}
+    :difference>0?{text:'↑ Högre vinst',tone:'good'}:{text:'↓ Lägre vinst',tone:'bad'};
+  const employeeProfitStatus=profitStatus(profitDifference);
+  const subProfitStatus=profitStatus(-profitDifference);
+  const employeeRiskStatus=risks.employeeIndex.tier===risks.subcontractIndex.tier
+    ?{text:'Samma risknivå',tone:'same'}
+    :risks.employeeIndex.tier<risks.subcontractIndex.tier
+      ?{text:'Lägre risknivå',tone:'good'}:{text:'Högre risknivå',tone:'bad'};
+  const subRiskStatus=risks.employeeIndex.tier===risks.subcontractIndex.tier
+    ?{text:'Samma risknivå',tone:'same'}
+    :risks.subcontractIndex.tier<risks.employeeIndex.tier
+      ?{text:'Lägre risknivå',tone:'good'}:{text:'Högre risknivå',tone:'bad'};
+  const setStatus=(id,status)=>{
+    const element=document.getElementById(id);
+    element.textContent=status.text;
+    element.className='compare-status '+status.tone;
+  };
+  const targetIsAfterTax=document.getElementById('targetBasis').value==='after';
+  document.getElementById('targetExplanation').textContent=`Målet är ${num(val('targetPercent'))}% av kundfaktureringen ${targetIsAfterTax?'efter':'före'} bolagsskatt. Minsta pris är vad bolaget behöver fakturera kunden med nuvarande lön eller arvode; maxersättningen räknas med nuvarande kundpris.`;
+  const setGoalValue=(id,value,suffix)=>{
+    document.getElementById(id).textContent=value===null?'Ej möjligt':money(value)+suffix;
+  };
+  const invalidMarginMessage='Målet kan inte nås med vald skattesats och måltyp.';
+  const priceNote=(required,margin,hours,payoutType,isSubcontract)=>{
+    if(margin===null)return invalidMarginMessage;
+    if(hours<=0)return 'Ange fakturerbara timmar för att räkna ut priset.';
+    if(required===null)return isSubcontract?'Målet går inte att nå när kreditförlusten räknas in.':'Målet kan inte nås med dessa värden.';
+    const difference=required-val('eRate');
+    if(difference>0.5)return `Med nuvarande ${payoutType}: höj kundpriset minst ${money(difference)}/tim.`;
+    if(difference<-.5)return `Med nuvarande ${payoutType}: kundpriset ligger ${money(-difference)}/tim över miniminivån.`;
+    return `Med nuvarande ${payoutType}: kundpriset motsvarar miniminivån.`;
+  };
+  const payoutNote=(maximum,margin,revenue,budget,current,unit,kind)=>{
+    const payout=kind==='salary'?'bruttolönen':'underkonsultarvodet';
+    const currentPayout=kind==='salary'?'Nuvarande bruttolön':'Nuvarande underkonsultarvode';
+    if(margin===null)return invalidMarginMessage;
+    if(revenue<=0)return 'Ange kundpris och fakturerbara timmar.';
+    if(budget<0)return kind==='salary'
+      ?'Målet nås inte med aktuellt kundpris, även utan lön.'
+      :'Målet nås inte med aktuellt kundpris, även vid 0 kr/tim i arvode.';
+    const difference=maximum-current;
+    if(difference<-.5)return `Minska ${payout} minst ${money(-difference)}${unit}.`;
+    if(difference>.5)return `${currentPayout} ligger ${money(difference)}${unit} under maxnivån.`;
+    return `${currentPayout} ligger på maxnivån.`;
+  };
+  document.getElementById('eTargetRateNote').textContent=priceNote(targets.employeeTargetRate,targets.employeeMargin,e.billable,'bruttolön',false);
+  document.getElementById('sTargetRateGoalNote').textContent=priceNote(targets.subcontractTargetRate,targets.subcontractMargin,s.billable,'underkonsultarvode',true);
+  document.getElementById('eTargetSalaryNote').textContent=payoutNote(targets.employeeMaxSalary,targets.employeeMargin,e.revenue,targets.employeeSalaryBudget,val('eSalary'),' /mån','salary');
+  document.getElementById('sTargetSubRateNote').textContent=payoutNote(targets.subcontractMaxRate,targets.subcontractMargin,s.revenue,targets.subcontractRateBudget,val('sSubRate'),' /tim','subcontract');
+  setGoalValue('eTargetRate',targets.employeeTargetRate,' /tim');
+  setGoalValue('sTargetRateGoal',targets.subcontractTargetRate,' /tim');
+  setGoalValue('eTargetSalary',targets.employeeMaxSalary,' /mån');
+  setGoalValue('sTargetSubRate',targets.subcontractMaxRate,' /tim');
+  const targetRate=val('targetPercent');
+  const targetFraction=targetRate/100;
+  const targetResult=(prefix,profit,revenue)=>{
+    const status=document.getElementById(prefix+'GoalStatus');
+    const label=document.getElementById(prefix+'GoalLabel');
+    const detail=document.getElementById(prefix+'GoalDetail');
+    label.textContent=`Målstatus (${targetIsAfterTax?'efter':'före'} skatt)`;
+    if(revenue<=0){
+      status.textContent='Kan inte bedömas';
+      status.className='compare-status same';
+      detail.textContent='Ange kundpris och fakturerbara timmar.';
+      return {met:false,assessable:false,gap:0};
+    }
+    const targetAmount=revenue*targetFraction;
+    const gap=targetAmount-profit;
+    const met=gap<=1;
+    const actualMargin=profit/revenue*100;
+    status.textContent=met?'Mål uppnått':'Målet inte uppnått';
+    status.className='compare-status '+(met?'good':'bad');
+    const gapText=gap>1?`Saknas ${money(gap)}/år.`:gap< -1?`Över målet med ${money(-gap)}/år.`:`I nivå med målet (avvikelse ${money(Math.abs(gap))}/år).`;
+    detail.textContent=`Faktisk vinst: ${num(actualMargin)}%; mål: ${num(targetRate)}%. ${gapText}`;
+    return {met,assessable:true,gap};
+  };
+  const employeeGoal=targetResult('e',targetIsAfterTax?e.afterTax:e.profit,e.revenue);
+  const subcontractGoal=targetResult('s',targetIsAfterTax?s.afterTax:s.profit,s.revenue);
+  const goalSummary=document.getElementById('goalSummary');
+  const goalName=`${num(targetRate)}% ${targetIsAfterTax?'efter':'före'} skatt`;
+  if(!employeeGoal.assessable&&!subcontractGoal.assessable){
+    goalSummary.textContent='Ange kundpris och fakturerbara timmar för att kontrollera måluppfyllelsen.';
+    goalSummary.className='goal-summary';
+  }else if(employeeGoal.met&&subcontractGoal.met){
+    goalSummary.textContent=`Båda uppläggen når vinstmålet på ${goalName}.`;
+    goalSummary.className='goal-summary good';
+  }else if(employeeGoal.met){
+    goalSummary.textContent=`Anställning når målet på ${goalName}. Underkonsultalternativet saknar ${money(subcontractGoal.gap)}/år.`;
+    goalSummary.className='goal-summary caution';
+  }else if(subcontractGoal.met){
+    goalSummary.textContent=`Underkonsultalternativet når målet på ${goalName}. Anställningen saknar ${money(employeeGoal.gap)}/år.`;
+    goalSummary.className='goal-summary caution';
+  }else{
+    goalSummary.textContent=`Inget upplägg når målet på ${goalName} ännu. Brist: anställning ${money(employeeGoal.gap)}/år; underkonsult ${money(subcontractGoal.gap)}/år.`;
+    goalSummary.className='goal-summary bad';
+  }
+  document.getElementById('eCompareProfit').textContent=money(e.afterTax);
+  document.getElementById('sCompareProfit').textContent=money(s.afterTax);
+  setStatus('eCompareProfitStatus',employeeProfitStatus);
+  setStatus('sCompareProfitStatus',subProfitStatus);
+  document.getElementById('eCompareRisk').textContent=risks.employeeIndex.level;
+  document.getElementById('eCompareRisk').className='risk-badge '+risks.employeeIndex.tone;
+  document.getElementById('sCompareRisk').textContent=risks.subcontractIndex.level;
+  document.getElementById('sCompareRisk').className='risk-badge '+risks.subcontractIndex.tone;
+  setStatus('eCompareRiskStatus',employeeRiskStatus);
+  setStatus('sCompareRiskStatus',subRiskStatus);
+  document.getElementById('eCompareRiskTest').textContent=`Test: ${num(risks.idleMonths)} ${risks.idleMonths===1?'månad':'månader'} utan uppdrag.`;
+  document.getElementById('sCompareRiskTest').textContent=`Test: ${num(risks.noticeMonths)} ${risks.noticeMonths===1?'månads':'månaders'} uppsägningstid.`;
+  const profitLeader=profitDifference>0.5?'Anställningen':profitDifference<-.5?'Underkonsulten':'';
+  const lowerRisk=risks.employeeIndex.tier<risks.subcontractIndex.tier?'Anställningen':risks.subcontractIndex.tier<risks.employeeIndex.tier?'Underkonsulten':'';
+  const insight=document.getElementById('compareInsight');
+  if(profitLeader&&lowerRisk&&profitLeader!==lowerRisk){
+    insight.textContent=`Avvägning: ${profitLeader.toLowerCase()} ger ${money(Math.abs(profitDifference))} mer i vinst efter skatt per år, men ${lowerRisk.toLowerCase()} har lägre risknivå i valt test.`;
+    insight.className='compare-insight caution';
+  }else if(profitLeader&&lowerRisk){
+    insight.textContent=`${profitLeader} ger ${money(Math.abs(profitDifference))} mer i vinst efter skatt per år och har också lägre risknivå i valt test.`;
+    insight.className='compare-insight positive';
+  }else if(profitLeader){
+    insight.textContent=`${profitLeader} ger ${money(Math.abs(profitDifference))} mer i vinst efter skatt per år. Risknivån hamnar i samma kategori för båda valda testen.`;
+    insight.className='compare-insight neutral';
+  }else if(lowerRisk){
+    insight.textContent=`Vinsten efter skatt är ungefär lika. ${lowerRisk} har lägre risknivå i valt test.`;
+    insight.className='compare-insight positive';
+  }else{
+    insight.textContent='Alternativen ger ungefär samma vinst efter skatt och samma risknivå i de valda testen.';
+    insight.className='compare-insight neutral';
+  }
+}
+function riskIndex(exposure,revenue){
+  const share=revenue>0?Math.max(0,exposure)/revenue:(exposure>0?1:0);
+  const percent=share*100;
+  if(percent<1)return {share,level:'Obetydlig risk',tone:'insignificant',tier:0};
+  if(percent<3)return {share,level:'Liten risk',tone:'low',tier:1};
+  if(percent<7)return {share,level:'Hög risk',tone:'high',tier:2};
+  return {share,level:'Extrem risk',tone:'extreme',tier:3};
+}
+function scenarioRisk(e,s){
+  const idleMonths=Math.min(24,val('rIdleMonths'));
+  const noticeMonths=Math.min(24,val('sRiskNoticeMonths'));
+  const employeeExposure=e.cost/12*idleMonths;
+  const subcontractExposure=s.subCost/12*noticeMonths;
+  return {
+    idleMonths,
+    noticeMonths,
+    employeeExposure,
+    subcontractExposure,
+    employeeIndex:riskIndex(employeeExposure,e.revenue),
+    subcontractIndex:riskIndex(subcontractExposure,s.revenue)
+  };
+}
+function setRiskScale(id,tier){
+  document.querySelectorAll(`#${id} span`).forEach((item,index)=>item.classList.toggle('active',index===tier));
+}
+function renderRisk(){
+  const e=employee(),s=subconsult();
+  const risks=scenarioRisk(e,s);
+  document.getElementById('riskHoursContext').textContent=`Båda scenarierna utgår från konsultens ${num(e.billable)} fakturerbara timmar per år och bolagets kundfakturering vid valt kundpris.`;
+  const idleMonths=risks.idleMonths;
+  const noticeMonths=risks.noticeMonths;
+  const idlePeriod=idleMonths===1?'månad':'månader';
+  const noticePeriod=noticeMonths===1?'månad':'månader';
+  const noticePeriodGenitive=noticeMonths===1?'månads':'månaders';
+  const employeeMonthly=e.cost/12;
+  const employeeExposure=risks.employeeExposure;
+  const employeeRevenueAtRisk=e.revenue/12*idleMonths;
+  const employeeIndex=risks.employeeIndex;
+  document.getElementById('eRiskBadge').textContent=employeeIndex.level;
+  document.getElementById('eRiskBadge').className='risk-badge '+employeeIndex.tone;
+  setRiskScale('eRiskScale',employeeIndex.tier);
+  document.getElementById('eRiskDetail').textContent=`Om den anställda konsulten saknar uppdrag i ${num(idleMonths)} ${idlePeriod} betalar bolaget ändå cirka ${money(employeeMonthly)} per månad, totalt ${money(employeeExposure)}. Det motsvarar ${num(employeeIndex.share*100)}% av bolagets planerade kundfakturering.`;
+  document.getElementById('eIdleCost').textContent=money(employeeExposure);
+  document.getElementById('eIdleRevenue').textContent=money(employeeRevenueAtRisk);
+  document.getElementById('eMonthlyCommitment').textContent=money(employeeMonthly);
+  document.getElementById('eRiskShare').textContent=num(employeeIndex.share*100)+'%';
+
+  const noticeCost=risks.subcontractExposure;
+  const noticeCash=noticeCost+s.inputVat/12*noticeMonths;
+  const subcontractIndex=risks.subcontractIndex;
+  document.getElementById('sRiskBadge').textContent=subcontractIndex.level;
+  document.getElementById('sRiskBadge').className='risk-badge '+subcontractIndex.tone;
+  setRiskScale('sRiskScale',subcontractIndex.tier);
+  document.getElementById('sRiskDetail').textContent=`Om bolagets avtal med underkonsulten har ${num(noticeMonths)} ${noticePeriodGenitive} uppsägningstid blir bolagets arvode cirka ${money(noticeCost)} före moms. Det motsvarar ${num(subcontractIndex.share*100)}% av bolagets planerade kundfakturering.`;
+  document.getElementById('sNoticeCost').textContent=money(noticeCost);
+  document.getElementById('sNoticeCash').textContent=money(noticeCash);
+  document.getElementById('sCreditExposure').textContent=money(s.creditLoss);
+  document.getElementById('sRiskShare').textContent=num(subcontractIndex.share*100)+'%';
+  const difference=employeeExposure-noticeCost;
+  const differenceText=difference>=0
+    ?`I de valda testperioderna binder anställningen ${money(difference)} mer av bolagets pengar än underkonsultavtalet.`
+    :`I de valda testperioderna binder underkonsultavtalet ${money(Math.abs(difference))} mer av bolagets pengar än anställningen.`;
+  document.getElementById('riskSummary').innerHTML=`<strong>Med dina val:</strong> Om den anställda konsulten saknar uppdrag i ${num(idleMonths)} ${idlePeriod} betalar bolaget ändå cirka ${money(employeeExposure)}. Om bolagets avtal med underkonsulten löper i ${num(noticeMonths)} ${noticePeriod} efter att kunduppdraget avslutats blir arvodet cirka ${money(noticeCost)} före moms (${money(noticeCash)} inklusive moms). ${differenceText}`;
+}
+function render(){renderEmployee();renderSub();renderCompare();renderRisk()}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('targetBasis').addEventListener('change',render);
+document.getElementById('eBreakdown').addEventListener('change',event=>{
+ if(event.target.id==='ePensionToggle'){
+  pensionEnabled=event.target.checked;
+  render();
+ }
+});
+document.querySelectorAll('.info-toggle').forEach(button=>button.addEventListener('click',()=>{
+ const panel=document.getElementById(button.dataset.infoTarget);
+ if(!panel)return;
+ const expanding=panel.hidden;
+ const card=button.closest('.kpi');
+ if(expanding&&card){
+  const grid=card.parentElement;
+  grid.querySelectorAll('.kpi.info-open').forEach(openCard=>{
+   const openButton=openCard.querySelector('.info-toggle');
+   const openPanel=document.getElementById(openButton.dataset.infoTarget);
+   openPanel.hidden=true;
+   openButton.setAttribute('aria-expanded','false');
+   openCard.classList.remove('info-open');
+   openPanel.classList.remove('kpi-info-popover');
+   openCard.appendChild(openPanel);
+  });
+  panel.classList.add('kpi-info-popover');
+  grid.appendChild(panel);
+ }
+ panel.hidden=!expanding;
+ button.setAttribute('aria-expanded',String(expanding));
+ if(card){
+  card.classList.toggle('info-open',expanding);
+  if(!expanding){
+   panel.classList.remove('kpi-info-popover');
+   card.appendChild(panel);
+  }
+ }
+}));
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ render();
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');
+ document.getElementById('employeeView').classList.toggle('hidden',tab.dataset.view!== 'employee');
+ document.getElementById('subView').classList.toggle('hidden',tab.dataset.view!== 'subconsult');
+ document.getElementById('compareView').classList.toggle('hidden',tab.dataset.view!== 'compare');
+ document.getElementById('riskView').classList.toggle('hidden',tab.dataset.view!== 'risk');
+}));
+['rIdleMonths','sRiskNoticeMonths'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('compareRiskLink').addEventListener('click',()=>document.querySelector('.tab[data-view="risk"]').click());
+document.getElementById('eReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('e')).forEach(id=>document.getElementById(id).value=defaults[id]);pensionEnabled=defaultPensionEnabled;render()});
+document.getElementById('sReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('s')).forEach(id=>document.getElementById(id).value=defaults[id]);document.getElementById('targetPercent').value=defaults.targetPercent;document.getElementById('targetBasis').value=defaultTargetBasis;render()});
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('print2').addEventListener('click',()=>window.print());
+QualionShared.initRates({
+ updatePriceBaseSourceLink,
+ onUpdated:render
+});
+QualionShared.initAssignment(render);
+render();
+</script>
+</body>
+</html>
