@@ -43,16 +43,19 @@ input:focus,select:focus{border-color:#007080;box-shadow:0 0 0 4px rgba(0,112,12
 button.action{min-height:44px;background:var(--blue);box-shadow:0 8px 20px rgba(0,112,128,.18)}
 button.action:hover{background:var(--blue-deep);box-shadow:0 12px 24px rgba(0,112,128,.22)}
 button.secondary{background:#edf2f2;color:#005a67}
-.info-toggle{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;color:#005a67;border-color:#789497;font-size:13px;line-height:1}
+.info-toggle{display:inline-grid;place-items:center;position:relative;width:20px;height:20px;flex:none;color:#005a67;border-color:#789497;font-size:11px;line-height:1}
+.info-toggle::after{content:"";position:absolute;inset:-2px}
 .info-toggle[aria-expanded="true"]{background:var(--blue);border-color:var(--blue)}
 .source-list a{color:#005a67;border-color:#bfd2d4}
 .source-list a:hover{background:#e8f1f1}
 .topbar h1:after{display:none}
 .signature a{color:#007080;font-weight:700;text-decoration:underline;text-decoration-color:#7fd6de;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
-@media(max-width:500px){.topbar h1{font-size:clamp(32px,9vw,44px)}input,select{min-height:46px;font-size:16px}.info-toggle{width:24px;height:24px}.tab{font-size:14px}}
+@media(max-width:500px){.topbar h1{font-size:clamp(32px,9vw,44px)}input,select{min-height:46px;font-size:16px}.info-toggle{width:20px;height:20px}.tab{font-size:14px}}
 .equipment-costs{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
 .equipment-costs .field>label{min-height:2.7em;align-items:flex-start;font-size:12px;line-height:1.35}
+.assumption-fields .field>label{min-height:2.8em;align-items:flex-start}
+@media(max-width:500px){.assumption-fields .field>label{min-height:0;align-items:center}}
 @media(max-width:340px){.equipment-costs .field>label{min-height:0;align-items:center}}
 .rates-panel{margin:14px 0 18px;padding:4px 18px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.82)}
 .rates-heading{margin:0;padding:12px 0 9px;color:#52647a;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
@@ -65,6 +68,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .rate-status{margin:7px 0 0;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.4}
 .rate-status.success{color:var(--green)}
 .rate-status.error{color:var(--red)}
+.update-action{display:grid;justify-items:end;gap:6px;max-width:480px}
+.rate-feedback{margin:0;color:var(--muted);font-size:12px;line-height:1.4;text-align:right}
+.rate-feedback.success{color:var(--green)}
+.rate-feedback.error{color:var(--red)}
 .actions button.secondary:hover{background:#e2ecec;color:#2c353c;box-shadow:none;transform:none}
 .tab.active:hover,.tab.active:focus-visible{background:var(--blue-deep);color:#fff}
 .tab:not(.active):hover{background:#e8f1f1;color:var(--ink)}
@@ -211,7 +218,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         <div class="field"><label for="eOther">Övriga kostnader för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eOther" type="number" min="0" step="500" value="3000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
       </div>
       <div class="divider"></div><h3>Antaganden</h3>
-      <div class="three">
+      <div class="three assumption-fields">
         <div class="field"><label for="eEmployer">Arbetsgivaravgift (%)</label><div class="input-with-suffix"><input id="eEmployer" type="number" min="0" max="100" step="0.01" value="31.42"><span class="input-suffix" aria-hidden="true">%</span></div></div>
         <div class="field"><label for="ePensionTax">Särskild löneskatt på pension (%)</label><div class="input-with-suffix"><input id="ePensionTax" type="number" min="0" max="100" step="0.01" value="24.26"><span class="input-suffix" aria-hidden="true">%</span></div></div>
         <div class="field"><label for="eCorporate">Bolagsskatt (%)</label><div class="input-with-suffix"><input id="eCorporate" type="number" min="0" max="100" step="0.1" value="20.6"><span class="input-suffix" aria-hidden="true">%</span></div></div>
@@ -225,7 +232,11 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         <div class="stat"><span>Bolagets fakturering till kund/år</span><strong id="eRevenue">–</strong></div>
         <div class="stat"><span>Konsultens fakturerbara timmar/år</span><strong id="eBillable">–</strong></div>
         <div class="stat"><span>Bolagets kostnad för anställd/år</span><strong id="eCost">–</strong></div>
-        <div class="stat" id="eProfitCard"><span>Bolagets vinst efter bolagsskatt</span><strong id="eAfterTax">–</strong></div>
+        <div class="stat" id="eProfitCard">
+          <span>Beräknad vinst efter bolagsskatt <button type="button" class="info-toggle" data-info-target="eAfterTaxInfo" aria-expanded="false" aria-controls="eAfterTaxInfo" aria-label="Visa skillnaden mellan vinst och utdelning">i</button></span>
+          <strong id="eAfterTax">–</strong>
+          <div class="info-content" id="eAfterTaxInfo" hidden>Detta är beräknad vinst efter bolagsskatt, inte en automatisk utdelning. Hur mycket som får delas ut beslutas av bolagsstämman och beror bland annat på fritt eget kapital, försiktighetsregeln och bolagets likviditet. Utdelningsutrymmet kan därför skilja sig från årets vinst.</div>
+        </div>
       </div>
       <div class="rows" id="eBreakdown"></div>
       <div class="divider"></div>
@@ -278,7 +289,11 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         <div class="stat"><span>Bolagets fakturering till kund/år</span><strong id="sRevenue">–</strong></div>
         <div class="stat"><span>Bolagets kostnad för underkonsult/år</span><strong id="sSubCost">–</strong></div>
         <div class="stat"><span>Bolagets vinst före bolagsskatt/år</span><strong id="sProfit">–</strong></div>
-        <div class="stat" id="sProfitCard"><span>Bolagets vinst efter bolagsskatt</span><strong id="sAfterTax">–</strong></div>
+        <div class="stat" id="sProfitCard">
+          <span>Beräknad vinst efter bolagsskatt <button type="button" class="info-toggle" data-info-target="sAfterTaxInfo" aria-expanded="false" aria-controls="sAfterTaxInfo" aria-label="Visa skillnaden mellan vinst och utdelning">i</button></span>
+          <strong id="sAfterTax">–</strong>
+          <div class="info-content" id="sAfterTaxInfo" hidden>Detta är beräknad vinst efter bolagsskatt, inte en automatisk utdelning. Hur mycket som får delas ut beslutas av bolagsstämman och beror bland annat på fritt eget kapital, försiktighetsregeln och bolagets likviditet. Utdelningsutrymmet kan därför skilja sig från årets vinst.</div>
+        </div>
       </div>
       <div class="rows" id="sBreakdown"></div>
       <div class="divider"></div>
@@ -342,7 +357,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <div class="compare-cards">
         <article class="compare-card">
           <h4>Bolaget anställer</h4>
-          <div class="compare-card-metric"><span>Beräknad vinst efter skatt/år</span><strong id="eCompareProfit">–</strong></div>
+          <div class="compare-card-metric"><span>Beräknad vinst efter bolagsskatt/år</span><strong id="eCompareProfit">–</strong></div>
           <div class="compare-card-row"><span>Jämfört med underkonsult</span><strong id="eCompareProfitStatus" class="compare-status">–</strong></div>
           <div class="compare-goal-completion">
             <div class="compare-card-row"><span id="eGoalLabel">Målstatus</span><strong id="eGoalStatus" class="compare-status">–</strong></div>
@@ -356,7 +371,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         </article>
         <article class="compare-card">
           <h4>Bolaget anlitar underkonsult</h4>
-          <div class="compare-card-metric"><span>Beräknad vinst efter skatt/år</span><strong id="sCompareProfit">–</strong></div>
+          <div class="compare-card-metric"><span>Beräknad vinst efter bolagsskatt/år</span><strong id="sCompareProfit">–</strong></div>
           <div class="compare-card-row"><span>Jämfört med anställning</span><strong id="sCompareProfitStatus" class="compare-status">–</strong></div>
           <div class="compare-goal-completion">
             <div class="compare-card-row"><span id="sGoalLabel">Målstatus</span><strong id="sGoalStatus" class="compare-status">–</strong></div>
@@ -461,7 +476,10 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <div>
         <h2 id="updateTitle" style="margin-bottom:5px;font-size:17px">Hämta uppdaterade värden</h2>
       </div>
-      <button class="action" id="fetchRates" type="button">Hämta senaste siffrorna</button>
+      <div class="update-action">
+        <button class="action" id="fetchRates" type="button">Hämta senaste siffrorna</button>
+        <p class="rate-feedback" id="fetchRatesFeedback" aria-hidden="true" hidden></p>
+      </div>
     </div>
     <h3 class="source-heading" style="margin-top:14px;margin-bottom:5px">Källor</h3>
     <div class="source-list">
@@ -580,7 +598,7 @@ function renderEmployee(){
   document.getElementById('eCost').textContent=money(d.cost);
   document.getElementById('eAfterTax').textContent=money(d.afterTax);
   document.getElementById('eProfitCard').className='stat '+(d.afterTax>=0?'positive':'negative');
-  document.getElementById('eBreakdown').innerHTML=row('Bruttolön till anställd',d.salary)+row('Arbetsgivaravgift på den anställdas lön',d.employer)+pensionRow(d.pension)+row('Särskild löneskatt på pension',d.pensionTax)+row('Försäkring, utrustning och övrigt för anställd',d.benefit)+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Bolagets vinst efter skatt',d.afterTax,true);
+  document.getElementById('eBreakdown').innerHTML=row('Bruttolön till anställd',d.salary)+row('Arbetsgivaravgift på den anställdas lön',d.employer)+pensionRow(d.pension)+row('Särskild löneskatt på pension',d.pensionTax)+row('Försäkring, utrustning och övrigt för anställd',d.benefit)+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
   document.getElementById('eBreakEven').textContent=Number.isFinite(d.breakEven)?money(d.breakEven)+' /h':'–';
   document.getElementById('eMargin').textContent=num(d.margin)+'%';
   document.getElementById('eProfitShare').textContent=num(d.profitShare)+'%';
@@ -597,7 +615,7 @@ function renderSub(){
   document.getElementById('sProfit').textContent=money(d.profit);
   document.getElementById('sAfterTax').textContent=money(d.afterTax);
   document.getElementById('sProfitCard').className='stat '+(d.afterTax>=0?'positive':'negative');
-  document.getElementById('sBreakdown').innerHTML=row('Arvode till underkonsult exkl. moms',d.subCost)+row('Bolagets administration och försäkring',d.companyOther)+row('Beräknad kreditförlust för bolaget',d.creditLoss)+`<div class="line"><span>Moms på underkonsultens faktura (normalt avdragsgill; ej kostnad)</span><strong>${money(d.inputVat)}</strong></div>`+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Bolagets vinst efter skatt',d.afterTax,true);
+  document.getElementById('sBreakdown').innerHTML=row('Arvode till underkonsult exkl. moms',d.subCost)+row('Bolagets administration och försäkring',d.companyOther)+row('Beräknad kreditförlust för bolaget',d.creditLoss)+`<div class="line"><span>Moms på underkonsultens faktura (normalt avdragsgill; ej kostnad)</span><strong>${money(d.inputVat)}</strong></div>`+row('Bolagets vinst före skatt',d.profit,true)+row('Bolagsskatt',-d.tax)+row('Beräknad vinst efter bolagsskatt',d.afterTax,true);
   document.getElementById('sMarkup').textContent=num(d.markup)+'%';
   document.getElementById('sMargin').textContent=num(d.margin)+'%';
   document.getElementById('sBreakEven').textContent=Number.isFinite(d.breakEven)?money(d.breakEven)+' /h':'–';
@@ -628,7 +646,7 @@ function renderCompare(){
     ['Bolagets kostnad: anställd / underkonsult (exkl. avdragsgill moms)',e.cost,s.cost,s.cost-e.cost],
     ['Bolagets vinst före bolagsskatt',e.profit,s.profit,s.profit-e.profit],
     ['Bolagets vinstmarginal före skatt',e.margin,s.margin,s.margin-e.margin],
-    ['Bolagets vinst efter bolagsskatt',e.afterTax,s.afterTax,s.afterTax-e.afterTax],
+    ['Beräknad vinst efter bolagsskatt',e.afterTax,s.afterTax,s.afterTax-e.afterTax],
     ['Bolagets vinst efter skatt som andel av kundfakturering',e.profitShare,s.profitShare,s.profitShare-e.profitShare],
     ['Lägsta kundtimpris för break-even',e.breakEven,s.breakEven,s.breakEven-e.breakEven]
   ];
@@ -874,10 +892,17 @@ let lastRatesCheckedLabel='';
 document.getElementById('fetchRates').addEventListener('click',async()=>{
  const button=document.getElementById('fetchRates');
  const status=document.getElementById('updateStatus');
+ const feedback=document.getElementById('fetchRatesFeedback');
+ const setStatus=(message,state,feedbackMessage)=>{
+  status.className='rate-status'+(state?' '+state:'');
+  status.textContent=message;
+  feedback.className='rate-feedback'+(state?' '+state:'');
+  feedback.textContent=feedbackMessage;
+  feedback.hidden=false;
+ };
  button.disabled=true;
  button.textContent='Hämtar...';
- status.className='rate-status';
- status.textContent='Kontrollerar Skatteverket och SCB...';
+ setStatus('Kontrollerar Skatteverket och SCB...','','Kontrollerar...');
  try{
   const response=await fetch('/.netlify/functions/latest-rates',{headers:{accept:'application/json'}});
   if(!response.ok)throw new Error('Källorna kunde inte nås');
@@ -910,13 +935,14 @@ document.getElementById('fetchRates').addEventListener('click',async()=>{
   if(values.employerRate)updated.push('arbetsgivaravgift');
   if(values.corporateRate)updated.push('bolagsskatt');
   if(values.pensionTaxRate)updated.push('särskild löneskatt');
-  status.className='rate-status '+(updated.length?'success':'error');
-  status.textContent=updated.length
+  const statusMessage=updated.length
    ?`${checkedLabel||'Värden hämtade från källorna.'} Uppdaterat: ${updated.join(', ')}.`
    :`Inga säkra nya siffror kunde verifieras från källorna. Befintliga värden har behållits. ${checkedLabel}`;
+  setStatus(statusMessage,updated.length?'success':'error',updated.length
+   ?`Klart – ${updated.length} ${updated.length===1?'värde uppdaterades':'värden uppdaterades'}.`
+   :'Inga nya värden kunde verifieras.');
  }catch(error){
-  status.className='rate-status error';
-  status.textContent='Uppdateringen misslyckades. Kör sidan via Netlify för automatisk hämtning eller uppdatera nedan manuellt mot de angivna källorna.'+(lastRatesCheckedLabel?' '+lastRatesCheckedLabel:'');
+  setStatus('Uppdateringen misslyckades. Kör sidan via Netlify för automatisk hämtning eller uppdatera nedan manuellt mot de angivna källorna.'+(lastRatesCheckedLabel?' '+lastRatesCheckedLabel:''),'error','Uppdateringen misslyckades.');
  }finally{
   button.disabled=false;
   button.textContent='Hämta senaste siffrorna';
