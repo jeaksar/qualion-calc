@@ -24,3 +24,7 @@ Alla belopp anges exklusive moms. Skatteberäkningarna är förenklade planering
 ## Publicering
 
 Projektet finns i det publika GitHub-repot [jeaksar/qualion-calc](https://github.com/jeaksar/qualion-calc) och är förberett för statisk publicering på Netlify via `netlify.toml`. För att publicera webbplatsen, koppla repot till en Netlify-webbplats och konfigurera eventuell anpassad domän hos Netlify och i DNS.
+
+## Licens
+
+Koden distribueras under MIT-licensen, se [LICENSE](LICENSE). Licensen omfattar inte Qualion Consulting AB:s namn, logotyp eller andra varumärken.
