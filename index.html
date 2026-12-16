@@ -4,8 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2C353C">
-<meta name="description" content="Kostnadsfri svensk konsultkalkylator för att jämföra anställning och underkonsult i ditt företag.">
-<title>Konsultkalkylator | Anställ eller anlita</title>
+<meta name="description" content="Gratis kalkylator för aktiebolag som jämför kostnaden för att anställa en konsult eller anlita en underkonsult. Räkna på lön, arvode, timpris, risk och vinst.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Kalkylator för anställda och underkonsulter i aktiebolag">
+<meta property="og:description" content="Jämför kostnad, timpris, vinst och risk när ditt aktiebolag anställer konsult eller anlitar underkonsult.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för anställda och underkonsulter i aktiebolag">
+<meta name="twitter:description" content="Gratis kostnadsjämförelse för anställd konsult och underkonsult i ett svenskt aktiebolag.">
+<title>Kalkylator för anställda och konsulter i aktiebolag | Qualion</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för anställda och underkonsulter i aktiebolag",
+      "description": "Kostnadsfri kalkylator som jämför anställning av konsult med anlitande av underkonsult.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Qualion Consulting AB",
+        "url": "https://www.qualion.se"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur räknar jag ut kostnaden för en anställd konsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kalkylatorn räknar den totala årskostnaden från bruttolön, semestertillägg, arbetsgivaravgift, pension, särskild pensionsskatt samt försäkring, utrustning och övriga personalkostnader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad kostar det att anlita en underkonsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kalkylatorn jämför underkonsultens timarvode exklusive moms med bolagets administration, försäkring, kreditförlust och önskat resultat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "När är det billigare att anställa än att anlita underkonsult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det beror på konsultens fakturerbara timmar, timpris, lön, underkonsultarvode och bolagets fasta kostnader. Jämförvyn visar break-even och mått som krävs för samma vinstnivå."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan kalkylatorn användas av ett aktiebolag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Kalkylatorn är utformad för ett svenskt aktiebolag och kan jämföra kostnader, bolagsskatt, kundpris och vinst efter skatt för de två uppläggen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan resultatet användas som skatte- eller juridisk rådgivning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Resultatet är en förenklad planeringskalkyl. Kontrollera antaganden och gällande regler hos Skatteverket, försäkringsgivare, redovisningskonsult eller jurist."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--ink:#2c353c;--muted:#59666c;--paper:#f4f6f6;--white:#fff;--blue:#007080;--blue-deep:#005a67;--cyan:#007080;--line:#dce3e4;--green:#16845b;--red:#b84d43;font-family:"Open Sans",Arial,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#edf3fb 0,#f7f9fc 320px,var(--paper) 100%)}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
@@ -157,7 +231,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
 <body>
 <main class="wrap">
   <header class="topbar">
-    <div><h1>Anställ eller anlita</h1><p class="lead">Se vad varje upplägg kostar, vilket timpris som krävs och vad som blir kvar i ditt bolag.</p></div>
+    <div><h1>Kalkylator för anställda och konsulter i aktiebolag</h1><p class="lead">Jämför om ditt aktiebolag ska anställa konsult eller anlita underkonsult — och se kostnad, timpris, vinst och risk.</p></div>
   </header>
   <section class="rates-panel" aria-label="Aktuella skatte- och prisuppgifter">
     <h2 class="rates-heading">Aktuella beräkningsvärden</h2>
@@ -168,6 +242,10 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <div class="rate-item"><span class="rate-label">Särskild pensionsskatt</span><strong id="pensionTaxRateChip">24,26%</strong></div>
     </div>
     <p class="rate-status" id="updateStatus" role="status">Standardvärden visas. Senast kontrollerad mot källorna: inte hämtad ännu.</p>
+  </section>
+  <section class="panel" aria-labelledby="seoIntroTitle" style="margin-bottom:18px">
+    <h2 id="seoIntroTitle">Jämför rätt kostnad för rätt konsultupplägg</h2>
+    <p class="lead" style="max-width:950px">Använd kalkylatorn för att räkna på en anställd konsult eller en underkonsult i ett svenskt aktiebolag. Ange lön och personalkostnader för anställning, eller timarvode och bolagets kostnader för underkonsult. Kalkylatorn visar även fakturerbara timmar, break-even-kundpris, bolagsskatt, kvarvarande vinst och ekonomiska risker.</p>
   </section>
   <section class="panel" aria-labelledby="sharedJobTitle" style="margin-bottom:18px">
     <h2 id="sharedJobTitle">Uppdrag och arbetstid</h2>
@@ -483,6 +561,20 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <p class="note" style="margin-top:12px">Detta är en förenklad planeringsmodell, inte juridisk rådgivning. Kollektivavtal, anställningsform och individuella avtal kan ändra skyldigheter och kostnader.</p>
     </div>
   </div>
+
+  <section class="panel" aria-labelledby="faqTitle" style="margin-top:22px">
+    <h2 id="faqTitle">Vanliga frågor om konsultkalkylatorn</h2>
+    <h3 style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Hur räknar jag ut kostnaden för en anställd konsult?</h3>
+    <p class="note">Kalkylatorn räknar den totala årskostnaden från bruttolön, semestertillägg, arbetsgivaravgift, pension, särskild pensionsskatt samt försäkring, utrustning och övriga personalkostnader.</p>
+    <h3 style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Vad kostar det att anlita en underkonsult?</h3>
+    <p class="note">Kalkylatorn jämför underkonsultens timarvode exklusive moms med bolagets administration, försäkring, kreditförlust och önskat resultat.</p>
+    <h3 style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">När är det billigare att anställa än att anlita underkonsult?</h3>
+    <p class="note">Det beror på konsultens fakturerbara timmar, timpris, lön, underkonsultarvode och bolagets fasta kostnader. Jämförvyn visar break-even och mått som krävs för samma vinstnivå.</p>
+    <h3 style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Kan kalkylatorn användas av ett aktiebolag?</h3>
+    <p class="note">Ja. Kalkylatorn är utformad för ett svenskt aktiebolag och kan jämföra kostnader, bolagsskatt, kundpris och vinst efter skatt för de två uppläggen.</p>
+    <h3 style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Kan resultatet användas som skatte- eller juridisk rådgivning?</h3>
+    <p class="note">Nej. Resultatet är en förenklad planeringskalkyl. Kontrollera antaganden och gällande regler hos Skatteverket, försäkringsgivare, redovisningskonsult eller jurist.</p>
+  </section>
 
   <section class="update-panel" aria-labelledby="updateTitle">
     <div class="update-row">
