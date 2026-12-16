@@ -22,11 +22,20 @@ input,select{width:100%;padding:12px 13px;border:1px solid #ccd7e5;border-radius
 .bar{height:16px;display:flex;border-radius:8px;overflow:hidden;background:#e8edf4;margin:16px 0 8px}.bar>div{height:100%;transition:width .35s ease}.legend{font-size:12px;color:var(--muted);line-height:2}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 .note{color:var(--muted);font-size:12.5px;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.action{background:var(--blue);border:0;border-radius:10px;padding:12px 16px;color:#fff;font:inherit;font-weight:750;cursor:pointer;box-shadow:0 8px 20px rgba(21,89,183,.16);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}button.action:hover{background:var(--blue-deep);transform:translateY(-2px);box-shadow:0 12px 24px rgba(21,89,183,.21)}button.secondary{background:#edf3fa;color:#174278;box-shadow:none}
 .compare{overflow-x:auto;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f3f7fb;color:#52647a;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.hidden{display:none!important}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:94px;background:linear-gradient(145deg,#fff,#f8fafc)}.kpi span{display:block;color:var(--muted);font-size:11.5px}.kpi strong{display:block;margin-top:8px;font-size:20px;letter-spacing:-.035em}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:94px;background:linear-gradient(145deg,#fff,#f8fafc)}.kpi span{display:block;color:var(--muted);font-size:11.5px}.kpi strong{display:block;margin-top:8px;font-size:20px;letter-spacing:-.035em}
 .risk-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.risk-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px}.risk-score{display:flex;align-items:center;gap:12px;margin:12px 0}.risk-badge{display:grid;place-items:center;min-width:100px;min-height:42px;padding:9px 13px;border:1px solid;border-radius:9px;font-size:13px;font-weight:850;letter-spacing:.01em;text-align:center}.risk-badge.insignificant{background:#eaf6ef;color:#187346;border-color:#c4e3d0}.risk-badge.low{background:#fff8df;color:#8c6800;border-color:#eadb9d}.risk-badge.high{background:#fff0dc;color:#a4540b;border-color:#f0c995}.risk-badge.extreme{background:#ffebe9;color:#a7352c;border-color:#efc0bb}.risk-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.risk-scale span{padding:6px 3px;border-radius:5px;text-align:center;font-size:10px;font-weight:700;opacity:.58}.risk-scale span:nth-child(1){background:#16845b;color:#fff}.risk-scale span:nth-child(2){background:#d7ac19;color:#fff}.risk-scale span:nth-child(3){background:#dd7b1c;color:#fff}.risk-scale span:nth-child(4){background:#c4473e;color:#fff}.risk-scale span.active{opacity:1;box-shadow:0 0 0 2px #17314d inset}.risk-level{font-weight:800}.risk-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.risk-metric{padding:10px;border-radius:10px;background:#f4f7fb}.risk-metric span{display:block;color:var(--muted);font-size:11px}.risk-metric strong{display:block;margin-top:4px;font-size:16px}.risk-list{margin:8px 0 0;padding-left:19px;color:#42546a;font-size:13px;line-height:1.55}.risk-list li{margin:8px 0}.risk-tag{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;background:#fff0ee;color:#a43b32;font-size:10px;font-weight:800;vertical-align:1px}.risk-tag.medium{background:#fff7e6;color:#8a610c}.risk-caveat{padding:12px 14px;border:1px solid #dce5ef;border-radius:11px;background:#f4f7fb;color:#42546a;font-size:12.5px;line-height:1.5}.risk-summary{padding:15px 16px;margin:14px 0;border:1px solid #cad9eb;border-radius:12px;background:#f2f7fc;color:#243b58;font-size:14px;line-height:1.6}.risk-summary strong{color:var(--ink)}.risk-detail{margin:8px 0 14px;padding:10px 12px;border-left:3px solid #8eabc9;background:#f7f9fc;color:#52647a;font-size:12.5px;line-height:1.5}.risk-sources{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .employee-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:12px;padding:10px;margin:0 0 18px}.context-item{min-width:0;padding:4px}.context-item span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}.context-item strong{display:block;margin-top:4px;font-size:15px;white-space:nowrap}.context-item:last-child strong{line-height:1.2}
 .input-conversion{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding:8px 10px;border-radius:8px;background:#eef4fb;color:#355174;font-size:12px}.input-conversion strong{color:var(--blue)}
-.info-toggle{width:21px;height:21px;padding:0;border:1px solid #a8b7c9;border-radius:50%;background:#fff;color:#526176;font-size:11px;font-weight:900;line-height:19px;cursor:pointer;transition:.18s}.info-toggle[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.info-content{margin:8px 0 12px;padding:11px 12px;border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;background:#edf4fa;color:#526176;font-size:12.5px;line-height:1.5}.info-content[hidden]{display:none}.kpi small{display:block;margin-top:7px;color:var(--muted);font-size:11.5px;line-height:1.35}.distribution-label{display:inline-flex;align-items:center;gap:4px;margin-right:13px}
+.info-toggle{width:20px;height:20px;padding:0;border:0;border-radius:0;background:transparent;color:#005a67;font-size:13px;font-weight:800;line-height:1;cursor:pointer;transition:.18s}.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}.info-content{margin:8px 0 12px;padding:11px 12px;border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;background:#edf4fa;color:#526176;font-size:12.5px;line-height:1.5}.info-content[hidden]{display:none}.kpi small{display:block;margin-top:7px;color:var(--muted);font-size:11.5px;line-height:1.35}.distribution-label{display:inline-flex;align-items:center;gap:4px;margin-right:13px}
+.kpi{position:relative;display:grid;grid-template-rows:minmax(3.9em,auto) auto;align-content:start;min-width:0}
+.kpi>span{display:flex;align-items:flex-start;gap:6px;min-height:3.9em;line-height:1.3}
+.kpi-label{flex:1;min-width:0}
+.kpi>span .info-toggle{flex:0 0 14px;width:14px;height:18px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);font-size:13px;font-weight:800;line-height:1}
+.kpi>span .info-toggle:hover,.kpi>span .info-toggle[aria-expanded="true"]{background:transparent;border-color:transparent;color:var(--blue-deep)}
+.kpi strong{font-variant-numeric:tabular-nums}
+.kpi-grid>.kpi-info-popover{grid-column:1/-1;margin:0}
+@media(max-width:900px){.kpi{grid-template-rows:minmax(2.6em,auto) auto}.kpi>span{min-height:2.6em}}
+@media(max-width:500px){.kpi{grid-template-rows:auto auto}.kpi>span{min-height:0}}
 .update-panel{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(16,36,62,.05)}.update-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.update-status{color:var(--muted);font-size:12.5px}.update-status.success{color:var(--green)}.update-status.error{color:var(--red)}.source-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.source-list a{color:#174278;text-decoration:none;border:1px solid #cfdaea;border-radius:999px;padding:7px 10px;font-size:12px;transition:.18s}.source-list a:hover{background:#edf4fb;transform:translateY(-1px)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.topbar{min-height:125px}}
 @media(max-width:700px){.risk-layout{grid-template-columns:1fr}}
@@ -43,9 +52,10 @@ input:focus,select:focus{border-color:#007080;box-shadow:0 0 0 4px rgba(0,112,12
 button.action{min-height:44px;background:var(--blue);box-shadow:0 8px 20px rgba(0,112,128,.18)}
 button.action:hover{background:var(--blue-deep);box-shadow:0 12px 24px rgba(0,112,128,.22)}
 button.secondary{background:#edf2f2;color:#005a67}
-.info-toggle{display:inline-grid;place-items:center;position:relative;width:20px;height:20px;flex:none;color:#005a67;border-color:#789497;font-size:11px;line-height:1}
+.info-toggle{display:inline-grid;place-items:center;position:relative;width:20px;height:20px;flex:none;color:#005a67;font-size:13px;line-height:1}
 .info-toggle::after{content:"";position:absolute;inset:-2px}
-.info-toggle[aria-expanded="true"]{background:var(--blue);border-color:var(--blue)}
+.info-toggle[aria-expanded="true"]{background:transparent;color:var(--blue-deep)}
+.info-toggle:hover{color:var(--blue-deep)}
 .source-list a{color:#005a67;border-color:#bfd2d4}
 .source-list a:hover{background:#e8f1f1}
 .topbar h1:after{display:none}
@@ -244,12 +254,12 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <div class="kpi-grid">
         <div class="kpi"><span>Lägsta kundpris per timme för break-even</span><strong id="eBreakEven">–</strong></div>
         <div class="kpi">
-          <span>Bolagets vinstmarginal före skatt <button type="button" class="info-toggle" data-info-target="eMarginInfo" aria-expanded="false" aria-controls="eMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
+          <span><span class="kpi-label">Bolagets vinstmarginal före skatt</span><button type="button" class="info-toggle" data-info-target="eMarginInfo" aria-expanded="false" aria-controls="eMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
           <strong id="eMargin">–</strong>
           <div class="info-content" id="eMarginInfo" hidden>Bolagets vinst före bolagsskatt dividerad med bolagets fakturering till kund. Exempel: 200 000 kr i vinst och 1 000 000 kr i kundfakturering ger 20% marginal. Bolagsskatten är inte avdragen ännu.</div>
         </div>
         <div class="kpi">
-          <span>Bolagets vinst efter skatt i procent <button type="button" class="info-toggle" data-info-target="eProfitShareInfo" aria-expanded="false" aria-controls="eProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
+          <span><span class="kpi-label">Bolagets vinst efter skatt i procent</span><button type="button" class="info-toggle" data-info-target="eProfitShareInfo" aria-expanded="false" aria-controls="eProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
           <strong id="eProfitShare">–</strong>
           <div class="info-content" id="eProfitShareInfo" hidden>Bolagets vinst efter beräknad bolagsskatt dividerad med bolagets fakturering till kund.</div>
         </div>
@@ -300,27 +310,27 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <h3>Prissättningsnycklar</h3>
       <div class="kpi-grid">
         <div class="kpi">
-          <span>Bolagets påslag på underkonsultarvodet <button type="button" class="info-toggle" data-info-target="sMarkupInfo" aria-expanded="false" aria-controls="sMarkupInfo" aria-label="Visa förklaring av bolagets påslag">i</button></span>
+          <span><span class="kpi-label">Bolagets påslag på underkonsultarvodet</span><button type="button" class="info-toggle" data-info-target="sMarkupInfo" aria-expanded="false" aria-controls="sMarkupInfo" aria-label="Visa förklaring av bolagets påslag">i</button></span>
           <strong id="sMarkup">–</strong>
           <div class="info-content" id="sMarkupInfo" hidden>Bolagets påslag på underkonsultens arvode: (kundens timpris / underkonsultens timpris − 1) × 100. Påslaget är inte samma sak som bolagets bruttomarginal.</div>
         </div>
         <div class="kpi">
-          <span>Bolagets vinstmarginal före skatt <button type="button" class="info-toggle" data-info-target="sMarginInfo" aria-expanded="false" aria-controls="sMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
+          <span><span class="kpi-label">Bolagets vinstmarginal före skatt</span><button type="button" class="info-toggle" data-info-target="sMarginInfo" aria-expanded="false" aria-controls="sMarginInfo" aria-label="Visa förklaring av bolagets vinstmarginal">i</button></span>
           <strong id="sMargin">–</strong>
           <div class="info-content" id="sMarginInfo" hidden>Bolagets vinst före bolagsskatt dividerad med bolagets fakturering till kund. Underkonsultarvodet, kreditförluster och bolagets löpande kostnader är avdragna.</div>
         </div>
         <div class="kpi">
-          <span>Lägsta kundpris per timme för break-even <button type="button" class="info-toggle" data-info-target="sBreakEvenInfo" aria-expanded="false" aria-controls="sBreakEvenInfo" aria-label="Visa förklaring av break-even">i</button></span>
+          <span><span class="kpi-label">Lägsta kundpris per timme för break-even</span><button type="button" class="info-toggle" data-info-target="sBreakEvenInfo" aria-expanded="false" aria-controls="sBreakEvenInfo" aria-label="Visa förklaring av break-even">i</button></span>
           <strong id="sBreakEven">–</strong>
           <div class="info-content" id="sBreakEvenInfo" hidden>Kundpriset per timme där bolagets intäkter täcker underkonsultens arvode, bolagets löpande kostnader och beräknad kreditförlust. Avdragsgill moms räknas inte som bolagets kostnad.</div>
         </div>
         <div class="kpi">
-          <span>Kundpris per timme för valt vinstmål <button type="button" class="info-toggle" data-info-target="sTargetRateInfo" aria-expanded="false" aria-controls="sTargetRateInfo" aria-label="Visa förklaring av kundpris för vinstmålet">i</button></span>
+          <span><span class="kpi-label">Kundpris per timme för valt vinstmål</span><button type="button" class="info-toggle" data-info-target="sTargetRateInfo" aria-expanded="false" aria-controls="sTargetRateInfo" aria-label="Visa förklaring av kundpris för vinstmålet">i</button></span>
           <strong id="sTargetRate">–</strong>
           <div class="info-content" id="sTargetRateInfo" hidden>Visar vilket kundpris bolaget behöver fakturera för att nå vinstmålet som ställs in i Jämför-vyn. Beräkningen tar hänsyn till bolagets kostnader, kreditförlust, bolagsskatt och om målet gäller före eller efter skatt.</div>
         </div>
         <div class="kpi">
-          <span>Bolagets vinst efter skatt i procent <button type="button" class="info-toggle" data-info-target="sProfitShareInfo" aria-expanded="false" aria-controls="sProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
+          <span><span class="kpi-label">Bolagets vinst efter skatt i procent</span><button type="button" class="info-toggle" data-info-target="sProfitShareInfo" aria-expanded="false" aria-controls="sProfitShareInfo" aria-label="Visa förklaring av bolagets vinst efter skatt">i</button></span>
           <strong id="sProfitShare">–</strong>
           <div class="info-content" id="sProfitShareInfo" hidden>Bolagets vinst efter beräknad bolagsskatt dividerad med bolagets fakturering till kund.</div>
         </div>
@@ -871,8 +881,30 @@ document.querySelectorAll('.info-toggle').forEach(button=>button.addEventListene
  const panel=document.getElementById(button.dataset.infoTarget);
  if(!panel)return;
  const expanding=panel.hidden;
+ const card=button.closest('.kpi');
+ if(expanding&&card){
+  const grid=card.parentElement;
+  grid.querySelectorAll('.kpi.info-open').forEach(openCard=>{
+   const openButton=openCard.querySelector('.info-toggle');
+   const openPanel=document.getElementById(openButton.dataset.infoTarget);
+   openPanel.hidden=true;
+   openButton.setAttribute('aria-expanded','false');
+   openCard.classList.remove('info-open');
+   openPanel.classList.remove('kpi-info-popover');
+   openCard.appendChild(openPanel);
+  });
+  panel.classList.add('kpi-info-popover');
+  grid.appendChild(panel);
+ }
  panel.hidden=!expanding;
  button.setAttribute('aria-expanded',String(expanding));
+ if(card){
+  card.classList.toggle('info-open',expanding);
+  if(!expanding){
+   panel.classList.remove('kpi-info-popover');
+   card.appendChild(panel);
+  }
+ }
 }));
 document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
  render();
