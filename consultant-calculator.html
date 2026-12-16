@@ -268,7 +268,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
     <h2 id="sharedJobTitle">Uppdrag och arbetstid</h2>
     <p class="note" style="margin:-8px 0 16px">Dessa värden används i alla vyer. Ändringar slår igenom direkt och återställs när sidan uppdateras.</p>
     <div class="two assignment-fields">
-      <div class="field"><label for="eRate">Bolaget kommer att fakturera kund (kr/tim)</label><div class="input-with-suffix"><input id="eRate" type="number" min="0" step="25" value="950"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
+      <div class="field"><label for="eRate">Bolaget kommer att fakturera kund (kr/tim)</label><div class="input-with-suffix"><input id="eRate" type="text" inputmode="decimal" value="950"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
       <div class="field">
         <label for="eWorkPercent">Konsulten kommer att arbeta (%)</label>
         <div class="input-with-suffix">
@@ -294,7 +294,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         <div class="info-content" id="eAnnualHoursInfo" hidden>
           <p style="margin:0 0 10px">Kalkylen drar först av 8 timmar per semesterdag från heltidsmåttet och multiplicerar sedan med konsultens arbetstidsprocent. Exempel: 2 000 timmar − (25 dagar × 8 timmar) = 1 800 timmar; vid 80 % blir det 1 440 timmar som bolaget kan fakturera kunden. 2 000 timmar är en schablon före semester, inte en kalenderberäkning. Justera måttet för årets arbetsschema, helgdagar, förväntad sjukfrånvaro och annan ej fakturerbar tid.</p>
           <label for="eAnnualHours">Heltidsmått för konsulten före semester vid 100 % (timmar/år)</label>
-          <div class="input-with-suffix wide-suffix"><input id="eAnnualHours" type="number" min="0" max="3660" step="10" value="2000"><span class="input-suffix" aria-hidden="true">timmar/år</span></div>
+          <div class="input-with-suffix wide-suffix"><input id="eAnnualHours" type="text" inputmode="decimal" value="2 000"><span class="input-suffix" aria-hidden="true">timmar/år</span></div>
           <small>Sjuklön eller kostnad för vikarie beräknas inte separat.</small>
         </div>
       </div>
@@ -312,18 +312,18 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <h2>Anställ konsult</h2>
       <h3 style="margin-top:20px">Bolagets kostnader för den anställda</h3>
       <div class="three salary-fields">
-        <div class="field"><label for="eSalary">Bruttolön till den anställda per månad (kr)</label><div class="input-with-suffix"><input id="eSalary" type="number" min="0" step="1000" value="60000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="eSalary">Bruttolön till den anställda per månad (kr)</label><div class="input-with-suffix"><input id="eSalary" type="text" inputmode="decimal" value="60 000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
         <div class="field"><label for="eTax">Preliminärt skatteavdrag från den anställdas lön (%)</label><div class="input-with-suffix"><input id="eTax" type="number" min="0" max="100" step="0.5" value="30"><span class="input-suffix" aria-hidden="true">%</span></div><small>Skatt som dras från den anställdas lön; inte en extra kostnad för bolaget.</small></div>
         <div class="field"><label for="eVacationSupplementRate">Semestertillägg per semesterdag (% av månadslön)</label><div class="input-with-suffix"><input id="eVacationSupplementRate" type="number" min="0" max="5" step="0.01" value="0.43"><span class="input-suffix" aria-hidden="true">%</span></div><small>0,43 % enligt lag för månadsavlönade; dagarna antas betalda. Ändra vid kollektivavtal.</small></div>
       </div>
       <div class="two pension-fields">
         <div class="field"><label for="ePensionPercent">Tjänstepension för den anställda (% av bruttolön)</label><div class="input-with-suffix"><input id="ePensionPercent" type="number" min="0" max="100" step="0.1" value="5"><span class="input-suffix" aria-hidden="true">%</span></div><div class="input-conversion"><span>Bolaget betalar cirka</span><strong id="ePensionMonthly">3 000 kr/mån</strong></div><small>Ange en genomsnittlig effektiv procentsats. Avtalströsklar och pension på semestertillägg beräknas inte separat.</small><small id="ePensionNote">Slå på eller av tjänstepension i resultattabellen.</small></div>
-        <div class="field"><label for="eInsurance">Försäkring för den anställda/mån (kr)</label><div class="input-with-suffix"><input id="eInsurance" type="number" min="0" step="100" value="900"><span class="input-suffix" aria-hidden="true">kr/mån</span></div><small>Exempelvis tjänste- och olycksfallsförsäkring som bolaget betalar.</small></div>
+        <div class="field"><label for="eInsurance">Försäkring för den anställda/mån (kr)</label><div class="input-with-suffix"><input id="eInsurance" type="text" inputmode="decimal" value="900"><span class="input-suffix" aria-hidden="true">kr/mån</span></div><small>Exempelvis tjänste- och olycksfallsförsäkring som bolaget betalar.</small></div>
       </div>
       <div class="three equipment-costs">
-        <div class="field"><label for="eComputer">Dator för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eComputer" type="number" min="0" step="100" value="800"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
-        <div class="field"><label for="ePhone">Mobil och abonnemang för anställd/mån (kr)</label><div class="input-with-suffix"><input id="ePhone" type="number" min="0" step="100" value="500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
-        <div class="field"><label for="eOther">Övriga kostnader för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eOther" type="number" min="0" step="500" value="3000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="eComputer">Dator för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eComputer" type="text" inputmode="decimal" value="800"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="ePhone">Mobil och abonnemang för anställd/mån (kr)</label><div class="input-with-suffix"><input id="ePhone" type="text" inputmode="decimal" value="500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="eOther">Övriga kostnader för anställd/mån (kr)</label><div class="input-with-suffix"><input id="eOther" type="text" inputmode="decimal" value="3 000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
       </div>
       <div class="divider"></div><h3>Antaganden</h3>
       <div class="three assumption-fields">
@@ -373,7 +373,7 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
       <h2>Anlita underkonsult</h2>
       <div class="divider"></div><h3>Bolagets kostnader och arvode</h3>
       <div class="two">
-        <div class="field"><label for="sSubRate">Arvode som bolaget betalar till underkonsulten (kr/tim, exkl. moms)</label><div class="input-with-suffix"><input id="sSubRate" type="number" min="0" step="25" value="650"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
+        <div class="field"><label for="sSubRate">Arvode som bolaget betalar till underkonsulten (kr/tim, exkl. moms)</label><div class="input-with-suffix"><input id="sSubRate" type="text" inputmode="decimal" value="650"><span class="input-suffix" aria-hidden="true">kr/tim</span></div></div>
         <div class="field">
           <label for="sSubVat">Moms på underkonsultens faktura (%) <button type="button" class="info-toggle" data-info-target="sSubVatInfo" aria-expanded="false" aria-controls="sSubVatInfo" aria-label="Visa förklaring av moms på underkonsultens faktura">i</button></label>
           <div class="input-with-suffix"><input id="sSubVat" type="number" min="0" max="100" step="1" value="25"><span class="input-suffix" aria-hidden="true">%</span></div>
@@ -381,8 +381,8 @@ input[readonly]{background:#edf5f5;border-color:#cfe0e1;color:#005a67;font-weigh
         </div>
       </div>
       <div class="two">
-        <div class="field"><label for="sAdmin">Bolagets administration/mån (kr)</label><div class="input-with-suffix"><input id="sAdmin" type="number" min="0" step="100" value="1500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
-        <div class="field"><label for="sInsurance">Bolagets försäkring/övrigt/mån (kr)</label><div class="input-with-suffix"><input id="sInsurance" type="number" min="0" step="100" value="1000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="sAdmin">Bolagets administration/mån (kr)</label><div class="input-with-suffix"><input id="sAdmin" type="text" inputmode="decimal" value="1 500"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
+        <div class="field"><label for="sInsurance">Bolagets försäkring/övrigt/mån (kr)</label><div class="input-with-suffix"><input id="sInsurance" type="text" inputmode="decimal" value="1 000"><span class="input-suffix" aria-hidden="true">kr/mån</span></div></div>
       </div>
       <div class="two">
         <div class="field"><label for="sCreditLoss">Bolagets kreditförlust/kostnad (%)</label><div class="input-with-suffix"><input id="sCreditLoss" type="number" min="0" max="100" step="0.5" value="1"><span class="input-suffix" aria-hidden="true">%</span></div></div>
@@ -650,7 +650,7 @@ function updatePriceBaseSourceLink(year){
  link.textContent=url?`SCB – Prisbasbeloppet för år ${year}`:'SCB – Prisbasbelopp och KPI';
 }
 updatePriceBaseSourceLink(Number(document.getElementById('pbbYear').textContent));
-const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const val=id=>Math.max(0,QualionShared.parseNumber(document.getElementById(id).value)||0);
 const pct=id=>Math.min(100,val(id))/100;
 const ids=[...['eRate','eAnnualHours','eVacationDays','eWorkPercent','eSalary','eTax','eVacationSupplementRate','ePensionPercent','eInsurance','eComputer','ePhone','eOther','eEmployer','ePensionTax','eCorporate'],...['sSubRate','sSubVat','sAdmin','sInsurance','sCreditLoss','sCorporate','targetPercent']];
 const defaults=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value]));
@@ -1055,8 +1055,8 @@ document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>
 }));
 ['rIdleMonths','sRiskNoticeMonths'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 document.getElementById('compareRiskLink').addEventListener('click',()=>document.querySelector('.tab[data-view="risk"]').click());
-document.getElementById('eReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('e')).forEach(id=>document.getElementById(id).value=defaults[id]);pensionEnabled=defaultPensionEnabled;render()});
-document.getElementById('sReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('s')).forEach(id=>document.getElementById(id).value=defaults[id]);document.getElementById('targetPercent').value=defaults.targetPercent;document.getElementById('targetBasis').value=defaultTargetBasis;render()});
+document.getElementById('eReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('e')).forEach(id=>document.getElementById(id).value=defaults[id]);pensionEnabled=defaultPensionEnabled;QualionShared.formatInputs();render()});
+document.getElementById('sReset').addEventListener('click',()=>{ids.filter(id=>id.startsWith('s')).forEach(id=>document.getElementById(id).value=defaults[id]);document.getElementById('targetPercent').value=defaults.targetPercent;document.getElementById('targetBasis').value=defaultTargetBasis;QualionShared.formatInputs();render()});
 document.getElementById('print').addEventListener('click',()=>window.print());
 document.getElementById('print2').addEventListener('click',()=>window.print());
 QualionShared.initRates({
@@ -1064,6 +1064,7 @@ QualionShared.initRates({
  onUpdated:render
 });
 QualionShared.initAssignment(render);
+QualionShared.formatInputs();
 render();
 </script>
 </body>
